@@ -1,4 +1,5 @@
 
+/* GENEL AYARLAR */
 * {
     margin: 0;
     padding: 0;
@@ -6,38 +7,1022 @@
 }
 
 body {
-    background-color: #151515;
-    color: white;
+    background: #101114;
+    color: #eeeeee;
     font-family: Arial, sans-serif;
-    min-height: 100vh;
+}
+
+/* ÜST MENÜ */
+.navbar {
+    min-height: 80px;
+    background: #17181d;
+    border-bottom: 1px solid #292a31;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
     gap: 20px;
 }
 
-h1 {
-    color: #4da6ff;
-    font-size: 40px;
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
 }
 
-p {
-    font-size: 20px;
+.logo span {
+    color: #e34444;
 }
 
-button {
-    background-color: #4da6ff;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #b9bac2;
+    text-decoration: none;
+    font-size: 14px;
     transition: 0.2s;
 }
 
-button:hover {
-    background-color: #2588e8;
-    transform: scale(1.05);
+nav a:hover {
+    color: #e34444;
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.login-btn {
+    background: transparent;
+    color: white;
+    padding: 12px 18px;
+}
+
+.register-btn {
+    background: #e34444;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+}
+
+.register-btn:hover,
+.hero-btn:hover {
+    background: #c83232;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-area span {
+    color: #eeeeee;
+    font-size: 13px;
+}
+
+.user-area button {
+    background: #292a31;
+    color: white;
+    padding: 11px 15px;
+    border-radius: 5px;
+}
+
+/* KARŞILAMA ALANI */
+.hero {
+    min-height: 340px;
+    background:
+        linear-gradient(90deg, rgba(12,13,17,0.98), rgba(12,13,17,0.65)),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    border-bottom: 1px solid #292a31;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-label {
+    color: #e34444;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: #e34444;
+}
+
+.hero p {
+    color: #b5b5bd;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.hero-btn {
+    margin-top: 25px;
+    background: #e34444;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 5px;
+}
+
+/* İSTATİSTİKLER */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #17181d;
+    padding: 28px 10%;
+    border-bottom: 1px solid #292a31;
+}
+
+.stat-box {
+    text-align: center;
+    border-right: 1px solid #303139;
+}
+
+.stat-box:last-child {
+    border: none;
+}
+
+.stat-box h2 {
+    color: #e34444;
+    font-size: 26px;
+    margin-bottom: 7px;
+}
+
+.stat-box p {
+    color: #999ba5;
+    font-size: 13px;
+}
+
+/* ANA İÇERİK */
+.main-container {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 240px;
+    gap: 25px;
+    padding: 45px 8%;
+    align-items: start;
+}
+
+/* SOL VE SAĞ MENÜLER */
+.sidebar,
+.info-card {
+    background: #191a20;
+    border: 1px solid #292a31;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.sidebar h3,
+.info-card h3 {
+    font-size: 12px;
+    color: #e34444;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.sidebar a,
+.info-card a {
+    display: block;
+    color: #b9bac2;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 12px 0;
+    border-bottom: 1px solid #292a31;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.info-card a:hover {
+    color: #e34444;
+    padding-left: 5px;
+}
+
+/* FORUM ORTA ALANI */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #999ba5;
+    font-size: 13px;
+}
+
+.new-topic-btn {
+    background: #e34444;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.new-topic-btn:hover {
+    background: #c83232;
+}
+
+/* KONU KARTLARI */
+#topicsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#topicsList > p {
+    color: #999ba5;
+    background: #191a20;
+    border: 1px solid #292a31;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.topic-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #191a20;
+    border: 1px solid #292a31;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 0;
+    transition: 0.2s;
+    min-width: 0;
+}
+
+.topic-card:hover {
+    border-color: #e34444;
+    transform: translateY(-2px);
+}
+
+.topic-avatar {
+    min-width: 43px;
+    height: 43px;
+    background: #302126;
+    color: #e34444;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.topic-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.topic-info h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.topic-info p {
+    color: #e34444;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.topic-info span {
+    display: block;
+    color: #999ba5;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.topic-stats {
+    text-align: center;
+    min-width: 45px;
+}
+
+.topic-stats strong {
+    display: block;
+    font-size: 17px;
+}
+
+.topic-stats small {
+    color: #888a94;
+    font-size: 11px;
+}
+
+/* SAĞ TARAF */
+.right-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.info-card p {
+    color: #a5a6ae;
+    font-size: 12px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #48c77a;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+/* ALT BÖLÜM */
+footer {
+    background: #17181d;
+    border-top: 1px solid #292a31;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+footer .logo {
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #777983;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* MODAL GENEL */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.login-modal {
+    position: relative;
+    width: 400px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #191a20;
+    border: 1px solid #34343d;
+    border-radius: 12px;
+    padding: 35px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+}
+
+.login-modal h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.login-modal p {
+    color: #999ba5;
+    margin-bottom: 25px;
+}
+
+.close-modal {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+}
+
+.close-modal:hover {
+    color: #e34444;
+}
+
+.login-modal label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 13px;
+}
+
+.login-modal input,
+.login-modal select,
+.login-modal textarea {
+    width: 100%;
+    padding: 13px;
+    background: #101114;
+    border: 1px solid #34343d;
+    border-radius: 6px;
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.login-modal input:focus,
+.login-modal select:focus,
+.login-modal textarea:focus {
+    border-color: #e34444;
+}
+
+.login-modal textarea {
+    resize: vertical;
+    min-height: 130px;
+    line-height: 1.5;
+}
+
+.login-modal select {
+    cursor: pointer;
+}
+
+.login-modal form input,
+.login-modal form select,
+.login-modal form textarea {
+    margin-bottom: 5px;
+}
+
+.login-modal form button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    background: #e34444;
+    color: white;
+    border-radius: 6px;
+}
+
+.login-modal form button:hover {
+    background: #c83232;
+}
+
+.login-modal span {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    color: #999ba5;
+    font-size: 12px;
+}
+
+.login-modal a {
+    color: #e34444;
+    text-decoration: none;
+}
+
+/* GİRİŞ VE KAYIT EKRANLARI */
+.modal-view[hidden] {
+    display: none !important;
+}
+
+/* YENİ KONU PENCERESİ */
+#topicModal .login-modal {
+    width: 500px;
+}
+
+#topicForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#topicForm label {
+    margin: 8px 0 0;
+}
+
+#topicForm input,
+#topicForm select,
+#topicForm textarea {
+    margin-bottom: 0;
+}
+
+#topicForm button {
+    margin-top: 15px;
+}
+
+/* MOBİL UYUMLULUK */
+@media (max-width: 1050px) {
+    .main-container {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .right-sidebar {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-buttons {
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding: 45px 7%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .stat-box:nth-child(2) {
+        border-right: none;
+    }
+
+    .main-container {
+        grid-template-columns: 1fr;
+        padding: 25px 15px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .topic-card {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .topic-info h3 {
+        font-size: 14px;
+    }
+
+    .login-modal {
+        padding: 28px 22px;
+    }
+}
+
+.comment-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+}
+
+.detail-meta .comment-avatar {
+    width: 28px;
+    height: 28px;
+}
+
+.comment-header {
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.comment-actions button {
+    background: transparent;
+    border: 1px solid #444;
+    color: #aaa;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.comment-actions .comment-edit-btn:hover {
+    color: #fff;
+    border-color: #e63946;
+}
+
+.comment-actions .comment-delete-btn:hover {
+    color: #ff4b55;
+    border-color: #ff4b55;
+}
+
+/* BİLDİRİM SİSTEMİ */
+
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-button {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    background: #1c1c1c;
+    color: white;
+    cursor: pointer;
+    font-size: 21px;
+}
+
+.notification-button:hover {
+    border-color: #e63946;
+    color: #e63946;
+}
+
+.notification-bell {
+    display: inline-block;
+}
+
+.notification-count {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: #e63946;
+    color: white;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-count[hidden],
+.notification-panel[hidden] {
+    display: none !important;
+}
+
+.notification-panel {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    width: 320px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: #191919;
+    border: 1px solid #383838;
+    border-radius: 10px;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+
+.notification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    border-bottom: 1px solid #333;
+    gap: 8px;
+}
+
+.notification-heading h3 {
+    margin: 0;
+    color: white;
+    font-size: 15px;
+}
+
+.notification-heading button {
+    border: none;
+    background: none;
+    color: #e63946;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.notification-item {
+    display: block;
+    padding: 13px;
+    color: #ccc;
+    text-decoration: none;
+    border-bottom: 1px solid #292929;
+    font-size: 13px;
+}
+
+.notification-item:hover {
+    background: #252525;
+}
+
+.notification-item.unread {
+    background: #292020;
+    border-left: 3px solid #e63946;
+}
+
+.notification-item small {
+    display: block;
+    margin-top: 6px;
+    color: #888;
+}
+
+.no-notifications {
+    padding: 15px;
+    color: #888;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .notification-panel {
+        position: fixed;
+        top: 75px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+    }
+}
+
+/* YENİ BİLDİRİM ZİLİ */
+
+.notification-button {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #353535;
+    border-radius: 10px;
+    background: #181818;
+    color: #bdbdbd;
+    transition: .2s ease;
+}
+
+.notification-bell {
+    width: 21px;
+    height: 21px;
+    transition: .2s ease;
+}
+
+.notification-button:hover {
+    color: #ff4655;
+    background: #261719;
+    border-color: #e63946;
+    transform: translateY(-1px);
+}
+
+.notification-button:hover .notification-bell {
+    transform: rotate(-10deg);
+}
+
+.notification-count {
+    border: 2px solid #181818;
+    font-weight: 700;
+}
+
+/* =================================
+   ARMOO CANLI SOHBET
+================================= */
+
+.chat-widget {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1500;
+    font-family: Arial, sans-serif;
+}
+
+/* Sohbeti açan buton */
+
+.chat-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 19px;
+    border-radius: 30px;
+    background: #e34444;
+    color: white;
+    font-size: 13px;
+    box-shadow: 0 5px 25px rgba(227, 68, 68, .3);
+    transition: .2s;
+}
+
+.chat-toggle:hover {
+    background: #c83232;
+    transform: translateY(-3px);
+}
+
+.chat-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Sohbet penceresi */
+
+.chat-window {
+    position: absolute;
+    right: 0;
+    bottom: 65px;
+    width: 350px;
+    height: 460px;
+    max-height: calc(100vh - 110px);
+    background: #191a20;
+    border: 1px solid #383941;
+    border-radius: 13px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, .6);
+}
+
+.chat-window[hidden] {
+    display: none !important;
+}
+
+/* Başlık */
+
+.chat-header {
+    min-height: 65px;
+    padding: 14px 17px;
+    background: #202127;
+    border-bottom: 1px solid #303139;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-header strong {
+    display: block;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.chat-header small {
+    color: #999ba5;
+    font-size: 11px;
+}
+
+.chat-close {
+    background: transparent;
+    color: #999ba5;
+    font-size: 25px;
+    padding: 3px 7px;
+}
+
+.chat-close:hover {
+    color: #e34444;
+}
+
+/* Mesaj alanı */
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-loading {
+    color: #888a94;
+    text-align: center;
+    font-size: 12px;
+    margin: auto;
+}
+
+.chat-message {
+    background: #24252c;
+    border: 1px solid #303139;
+    border-radius: 9px;
+    padding: 10px 12px;
+    max-width: 95%;
+    overflow-wrap: anywhere;
+}
+
+.chat-message-author {
+    color: #e66a6a;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.chat-message-content {
+    color: #e2e2e5;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.chat-message-time {
+    display: block;
+    color: #777983;
+    font-size: 10px;
+    text-align: right;
+    margin-top: 6px;
+}
+
+/* Mesaj gönderme alanı */
+
+.chat-footer {
+    padding: 12px;
+    background: #202127;
+    border-top: 1px solid #303139;
+}
+
+.chat-footer form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-footer input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    background: #101114;
+    border: 1px solid #383941;
+    border-radius: 7px;
+    color: white;
+    outline: none;
+    font-size: 12px;
+}
+
+.chat-footer input:focus {
+    border-color: #e34444;
+}
+
+.chat-footer form button {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #e34444;
+    color: white;
+}
+
+.chat-footer form button:hover {
+    background: #c83232;
+}
+
+.chat-footer form button svg {
+    width: 18px;
+    height: 18px;
+}
+
+#chatStatus {
+    color: #777983;
+    font-size: 10px;
+    margin-top: 9px;
+    text-align: center;
+}
+
+/* Mobil */
+
+@media (max-width: 480px) {
+    .chat-widget {
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .chat-window {
+        position: fixed;
+        right: 10px;
+        left: 10px;
+        bottom: 75px;
+        width: auto;
+        height: min(460px, calc(100vh - 100px));
+    }
 }

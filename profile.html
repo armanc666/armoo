@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanıcı Profili | ARMOO</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .profile-container {
+            max-width: 1050px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .profile-card {
+            background: #171717;
+            border: 1px solid #292929;
+            border-radius: 14px;
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .profile-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #e63946;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: bold;
+            flex-shrink: 0;
+            object-fit: cover;
+            border: 3px solid #333;
+        }
+
+        .profile-info h1 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .profile-info p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .profile-stat {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .profile-stat strong {
+            display: block;
+            color: white;
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .avatar-upload {
+            margin-top: 15px;
+        }
+
+        .avatar-upload label {
+            display: inline-block;
+            background: #e63946;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .avatar-upload label:hover {
+            background: #c92e3a;
+        }
+
+        #avatarInput {
+            display: none;
+        }
+
+        #avatarMessage {
+            color: #aaa;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .profile-section {
+            background: #171717;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .profile-section h2 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-topic {
+            display: block;
+            padding: 18px 0;
+            border-bottom: 1px solid #292929;
+            color: white;
+            text-decoration: none;
+        }
+
+        .profile-topic:last-child {
+            border-bottom: none;
+        }
+
+        .profile-topic:hover h3 {
+            color: #e63946;
+        }
+
+        .profile-topic h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .profile-topic p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .profile-comment {
+            padding: 17px 0;
+            border-bottom: 1px solid #292929;
+        }
+
+        .profile-comment:last-child {
+            border-bottom: none;
+        }
+
+        .profile-comment p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-comment a {
+            color: #e63946;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .profile-empty {
+            color: #888;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .profile-card {
+                padding: 22px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .profile-info h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">AR<span>MOO</span></div>
+        <nav>
+            <a href="index.html">Ana Sayfa</a>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+
+        <a href="index.html" class="back-link">← Foruma geri dön</a>
+
+        <div id="profileContent">
+            <p style="color:#aaa;">Profil yükleniyor...</p>
+        </div>
+
+    </main>
+
+    <script type="module" src="profile.js"></script>
+
+</body>
+</html>

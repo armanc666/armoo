@@ -4,16 +4,308 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Armoo</title>
+    <title>Armoo | Roleplay Community</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>By Armoo</h1>
-    <p>Ne kadar kürtsün testi</p>
+    <!-- ÜST MENÜ -->
+    <header class="navbar">
+        <div class="logo">AR<span>MOO</span></div>
 
-    <button onclick="mesajGoster()">BAŞLA</button>
+        <nav>
+            <a href="#">Ana Sayfa</a>
+            <a href="#">Forum</a>
+            <a href="#">Topluluk</a>
+            <a href="#">Hakkımızda</a>
+        </nav>
 
-    <script src="script.js"></script>
+        <div class="nav-buttons">
+            <button class="login-btn" id="loginButton">Giriş Yap</button>
+            <button class="register-btn" id="registerButton">Kayıt Ol</button>
+
+            <div class="user-area" id="userArea" hidden>
+                <span id="welcomeUser"></span>
+
+                <!-- BİLDİRİMLER -->
+                <div class="notification-wrapper" id="notificationWrapper">
+                    <button type="button" class="notification-button"
+                        id="notificationButton" title="Bildirimler">
+
+                        <svg class="notification-bell" viewBox="0 0 24 24" fill="none">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 21h4" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+
+                        <span class="notification-count" id="notificationCount" hidden>0</span>
+                    </button>
+
+                    <div class="notification-panel" id="notificationPanel" hidden>
+                        <div class="notification-heading">
+                            <h3>Bildirimler</h3>
+                            <button type="button" id="markAllRead">
+                                Tümünü okundu işaretle
+                            </button>
+                        </div>
+
+                        <div id="notificationsList">
+                            <p class="no-notifications">Bildirimler yükleniyor...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="logoutButton">Çıkış Yap</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KARŞILAMA ALANI -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">ROLEPLAY COMMUNITY</span>
+            <h1>Hikâyeni <span>sen yaz.</span></h1>
+
+            <p>
+                Karakterini oluştur, topluluğa katıl ve kendi hikâyeni
+                Armoo dünyasında yaşat.
+            </p>
+
+            <button class="hero-btn">Topluluğa Katıl</button>
+        </div>
+    </section>
+
+    <!-- İSTATİSTİKLER -->
+    <section class="stats">
+        <div class="stat-box">
+            <h2>1.250</h2>
+            <p>Toplam Üye</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>8.420</h2>
+            <p>Forum Gönderisi</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>326</h2>
+            <p>Bugünkü Ziyaretçi</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>24/7</h2>
+            <p>Topluluk</p>
+        </div>
+    </section>
+
+    <!-- ANA İÇERİK -->
+    <main class="main-container">
+
+        <aside class="sidebar">
+            <h3>FORUM KATEGORİLERİ</h3>
+
+            <a href="#">Genel Sohbet</a>
+            <a href="#">Duyurular</a>
+            <a href="#">Karakter Hikâyeleri</a>
+            <a href="#">Ekran Görüntüleri</a>
+            <a href="#">Topluluk Etkinlikleri</a>
+            <a href="#">Yardım ve Destek</a>
+        </aside>
+
+        <section class="forum-content">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Son Tartışmalar</h2>
+                    <p>Toplulukta neler konuşuluyor?</p>
+                </div>
+
+                <button class="new-topic-btn">+ Yeni Konu</button>
+            </div>
+
+            <div id="topicsList">
+                <p>Konular yükleniyor...</p>
+            </div>
+
+        </section>
+
+        <aside class="right-sidebar">
+
+            <div class="info-card">
+                <h3>TOPLULUK DURUMU</h3>
+                <p><span class="online-dot"></span> Sistem aktif</p>
+                <p>Yeni üyelerimizi bekliyoruz.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>POPÜLER KONULAR</h3>
+                <a href="#">Karakter oluşturma rehberi</a>
+                <a href="#">Roleplay kuralları</a>
+                <a href="#">Topluluk etkinlikleri</a>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+    <footer>
+        <div class="logo">AR<span>MOO</span></div>
+        <p>© 2026 Armoo Community. Tüm hakları saklıdır.</p>
+        <p>Bir topluluk, binlerce hikâye.</p>
+    </footer>
+
+    <!-- GİRİŞ VE KAYIT PENCERELERİ -->
+    <div class="modal-overlay" id="loginModal">
+
+        <div class="login-modal modal-view" id="loginView">
+            <button class="close-modal" id="closeLogin">×</button>
+
+            <h2>Tekrar hoş geldin!</h2>
+            <p>Armoo hesabına giriş yap.</p>
+
+            <form id="loginForm">
+                <label>Kullanıcı Adı / E-posta</label>
+                <input type="text" placeholder="E-posta adresini gir" required>
+
+                <label>Şifre</label>
+                <input type="password" placeholder="Şifreni gir" required>
+
+                <button type="submit">Giriş Yap</button>
+            </form>
+
+            <span>Henüz hesabın yok mu?
+                <a href="#" id="showRegister">Kayıt Ol</a>
+            </span>
+        </div>
+
+        <div class="login-modal modal-view" id="registerView" hidden>
+            <button class="close-modal" id="closeRegister">×</button>
+
+            <h2>Armoo'ya Katıl!</h2>
+            <p>Kendi hikâyeni oluşturmaya başla.</p>
+
+            <form id="registerForm">
+                <label>Kullanıcı Adı</label>
+                <input type="text" placeholder="Kullanıcı adını belirle" required>
+
+                <label>E-posta</label>
+                <input type="email" placeholder="E-posta adresin" required>
+
+                <label>Şifre</label>
+                <input type="password" placeholder="Şifreni belirle" required>
+
+                <label>Şifre Tekrarı</label>
+                <input type="password" placeholder="Şifreni tekrar gir" required>
+
+                <button type="submit">Hesap Oluştur</button>
+            </form>
+
+            <span>Zaten hesabın var mı?
+                <a href="#" id="showLogin">Giriş Yap</a>
+            </span>
+        </div>
+
+    </div>
+
+    <!-- YENİ KONU PENCERESİ -->
+    <div class="modal-overlay" id="topicModal">
+
+        <div class="login-modal">
+            <button class="close-modal" id="closeTopic">×</button>
+
+            <h2>Yeni Konu Oluştur</h2>
+            <p>Toplulukla hikâyeni paylaş.</p>
+
+            <form id="topicForm">
+
+                <label>Konu Başlığı</label>
+                <input type="text" id="topicTitle"
+                    placeholder="Konu başlığını yaz..."
+                    maxlength="100" required>
+
+                <label>Kategori</label>
+                <select id="topicCategory" required>
+                    <option value="">Kategori seç</option>
+                </select>
+
+                <label>Konu İçeriği</label>
+                <textarea id="topicContent"
+                    placeholder="Konunu burada anlat..."
+                    rows="6" required></textarea>
+
+                <button type="submit">Konuyu Paylaş</button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <!-- CANLI SOHBET -->
+    <div class="chat-widget">
+
+        <button type="button" id="chatToggle" class="chat-toggle"
+            aria-label="Canlı sohbeti aç">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
+                8.4 8.4 0 0 1-4-.99L3 21l1.99-5.5
+                A8.4 8.4 0 0 1 4 11.5
+                8.5 8.5 0 1 1 21 11.5Z"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Canlı Sohbet</span>
+        </button>
+
+        <div class="chat-window" id="chatWindow" hidden>
+
+            <div class="chat-header">
+                <div>
+                    <strong>Armoo Sohbet</strong>
+                    <small><span class="online-dot"></span> Topluluk sohbeti</small>
+                </div>
+
+                <button type="button" id="chatClose"
+                    class="chat-close" aria-label="Sohbeti kapat">×</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <p class="chat-loading">Mesajlar yükleniyor...</p>
+            </div>
+
+            <div class="chat-footer">
+                <form id="chatForm">
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Bir mesaj yaz..."
+                        maxlength="500"
+                        autocomplete="off"
+                    >
+                    <button type="submit" id="chatSend"
+                        aria-label="Mesaj gönder">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M22 2 11 13"
+                                stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round"/>
+                            <path d="m22 2-7 20-4-9-9-4 20-7Z"
+                                stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <p id="chatStatus">Sohbete katılmak için giriş yap.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="script.js"></script>
+
 </body>
 </html>
