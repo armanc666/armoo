@@ -1,11 +1,20 @@
-<<<<<<< HEAD
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body {
     background-color: #151515;
     color: white;
     font-family: Arial, sans-serif;
-    text-align: center;
-    padding-top: 100px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
 }
 
 h1 {
@@ -24,32 +33,11 @@ button {
     padding: 12px 25px;
     border-radius: 8px;
     cursor: pointer;
-}
-=======
-
-body {
-    background-color: #151515;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding-top: 100px;
+    font-size: 16px;
+    transition: 0.2s;
 }
 
-h1 {
-    color: #4da6ff;
-    font-size: 40px;
+button:hover {
+    background-color: #2588e8;
+    transform: scale(1.05);
 }
-
-p {
-    font-size: 20px;
-}
-
-button {
-    background-color: #4da6ff;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 8px;
-    cursor: pointer;
-}
->>>>>>> 68aa68163d4fa9ee0730d575c42996acecfb141d
