@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b13">
+<title>ARMOO — Blackjack</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+min-height:100vh;
+background:#080e0b;
+color:#f4f4f4;
+font-family:Arial,sans-serif;
+}
+
+header{
+height:70px;
+padding:0 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #25372d;
+background:#0c1510;
+}
+
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#36d88a}
+header a{color:#bbb;text-decoration:none;font-size:14px}
+
+main{max-width:1100px;margin:35px auto;padding:15px}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:22px
+}
+
+h1{font-size:27px}
+
+.balance{
+background:#13291e;
+border:1px solid #286c49;
+padding:12px 18px;
+border-radius:10px;
+color:#53e69a;
+transition:background .2s;
+}
+
+.table{
+background:radial-gradient(ellipse at center,#176b43 0%,#105337 55%,#092c1c 100%);
+border:12px solid #49301e;
+border-radius:190px;
+min-height:480px;
+padding:35px 20px;
+box-shadow:0 15px 45px #0008,inset 0 0 30px #0005;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+text-align:center;
+}
+
+.zone h3{
+font-size:14px;
+color:#d4f5df;
+letter-spacing:2px;
+margin-bottom:14px
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:9px;
+flex-wrap:wrap;
+min-height:90px
+}
+
+.card{
+width:59px;
+height:83px;
+background:#fff;
+color:#171717;
+border-radius:8px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+padding:7px;
+font-weight:bold;
+box-shadow:0 3px 8px #0005;
+font-size:17px;
+animation:cardDeal .35s ease-out both;
+transition:transform .2s,box-shadow .2s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 8px 14px #0005;
+}
+
+.card.red{color:#d52d37}
+
+.total{
+font-size:14px;
+color:#d7f7e3;
+margin-top:10px;
+animation:fadeIn .3s ease-out;
+}
+
+.hand-area{margin-top:12px}
+
+.hand-title{
+font-size:13px;
+color:#d5f5df;
+margin-bottom:8px
+}
+
+.active-hand{
+outline:2px solid #b5ffcf;
+outline-offset:7px;
+border-radius:8px;
+animation:handGlow 2s ease-in-out infinite;
+}
+
+.controls{
+margin-top:25px;
+background:#111b15;
+border:1px solid #263c2e;
+border-radius:14px;
+padding:20px;
+}
+
+.bet-row{
+display:flex;
+align-items:center;
+gap:12px;
+flex-wrap:wrap
+}
+
+input{
+width:130px;
+padding:12px;
+border-radius:8px;
+background:#080e0b;
+border:1px solid #355441;
+color:white;
+font-size:16px;
+outline:none
+}
+
+input:focus{
+border-color:#36d88a;
+box-shadow:0 0 0 2px #36d88a22;
+}
+
+button{
+padding:12px 19px;
+border:0;
+border-radius:8px;
+background:#27bd76;
+color:#071b11;
+font-weight:bold;
+cursor:pointer;
+font-size:14px;
+transition:transform .18s,filter .18s,box-shadow .18s;
+}
+
+button:hover{
+filter:brightness(1.12);
+transform:translateY(-2px);
+box-shadow:0 5px 12px #0004;
+}
+
+button:active{
+transform:scale(.97);
+}
+
+button:disabled{
+opacity:.4;
+cursor:not-allowed;
+transform:none;
+box-shadow:none;
+}
+
+button.secondary{background:#26392d;color:white}
+button.gold{background:#d7a63b;color:#1b1608}
+button.red{background:#a83d42;color:white}
+
+.actions{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+margin-top:18px;
+animation:fadeIn .25s ease-out;
+}
+
+#message{
+text-align:center;
+margin-top:18px;
+min-height:22px;
+color:#b8e9ca;
+font-size:14px;
+transition:color .2s;
+}
+
+.info{
+text-align:center;
+color:#82968a;
+font-size:12px;
+margin-top:18px;
+line-height:1.7
+}
+
+.hidden{display:none!important}
+
+/* Kart animasyonları */
+@keyframes cardDeal{
+from{
+opacity:0;
+transform:translateY(-18px) scale(.88) rotate(-4deg);
+}
+to{
+opacity:1;
+transform:translateY(0) scale(1) rotate(0);
+}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(5px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes handGlow{
+0%,100%{outline-color:#b5ffcf}
+50%{outline-color:#36d88a}
+}
+
+/* Kartlar sırayla belirsin */
+.cards .card:nth-child(2){animation-delay:.06s}
+.cards .card:nth-child(3){animation-delay:.12s}
+.cards .card:nth-child(4){animation-delay:.18s}
+.cards .card:nth-child(5){animation-delay:.24s}
+.cards .card:nth-child(6){animation-delay:.30s}
+
+@media(max-width:600px){
+main{margin:18px auto;padding:10px}
+.table{
+border-width:7px;
+border-radius:90px;
+min-height:430px;
+padding:28px 10px
+}
+.card{width:48px;height:70px;font-size:14px}
+.controls{padding:15px}
+.actions button{flex:1;min-width:40%}
+h1{font-size:22px}
+}
+
+/* Hareket azaltma tercihi olan cihazlara saygı */
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important;
+}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">ARM<span>OO</span></div>
+<a href="index.html">← Ana sayfaya dön</a>
+</header>
+
+<main>
+<div class="top">
+<h1>♠ Blackjack</h1>
+<div class="balance">AC BAKİYEN: <strong id="balance">...</strong></div>
+</div>
+
+<section class="table">
+<div class="zone">
+<h3>KRUPİYE</h3>
+<div class="cards" id="dealerCards"></div>
+<div class="total" id="dealerTotal"></div>
+</div>
+
+<div class="zone">
+<div id="playerHands"></div>
+</div>
+</section>
+
+<section class="controls">
+<div id="betArea">
+<div class="bet-row">
+<label for="bet">Bahis (AC)</label>
+<input id="bet" type="number" min="2" step="2" value="20">
+<button id="startBtn" onclick="startGame()">OYUNA BAŞLA</button>
+</div>
+</div>
+
+<div class="actions hidden" id="gameActions">
+<button onclick="playAction('hit')">KART ÇEK</button>
+<button class="secondary" onclick="playAction('stand')">DUR</button>
+<button class="gold" id="doubleBtn" onclick="extraAction('double')">DOUBLE</button>
+<button class="red" id="splitBtn" onclick="extraAction('split')">SPLIT</button>
+</div>
+
+<div id="message">Oyuna başlamak için bahis miktarını belirle.</div>
+</section>
+
+<div class="info">
+Krupiye 16 ve altında kart çeker, 17 ve üzerinde durur.<br>
+Normal kazanç 1:1 · Blackjack kazancı 3:2 · Beraberlikte bahis iade edilir.
+</div>
+</main>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const supabase = createClient(
+"https://rpogafblkrztzvnbrifs.supabase.co",
+"sb_publishable_qfIbW8qT7HPYp7zil63fWg_xFh5I3h9"
+);
+
+const $ = id => document.getElementById(id);
+let busy = false;
+
+function message(text){
+$("message").textContent=text;
+
+if(/kazand|blackjack|ödeme|iade/i.test(text)){
+$("message").style.color="#53e69a";
+}else if(/kaybett|yandın/i.test(text)){
+$("message").style.color="#f07878";
+}else{
+$("message").style.color="#b8e9ca";
+}
+}
+
+function cardHTML(card){
+const red=card.suit==="♥"||card.suit==="♦";
+return `<div class="card ${red?"red":""}">
+<span>${card.rank}</span><span>${card.suit}</span>
+</div>`;
+}
+
+function handTotal(cards){
+let total=0,aces=0;
+for(const card of cards){
+if(card.rank==="A"){total+=11;aces++}
+else if(["K","Q","J"].includes(card.rank))total+=10;
+else total+=Number(card.rank);
+}
+while(total>21&&aces>0){total-=10;aces--}
+return total;
+}
+
+async function refreshBalance(){
+const {data:{user}}=await supabase.auth.getUser();
+if(!user)return;
+
+const {data,error}=await supabase
+.from("user_balances")
+.select("balance")
+.eq("user_id",user.id)
+.maybeSingle();
+
+if(!error&&data){
+$("balance").textContent=Number(data.balance).toLocaleString("tr-TR")+" AC";
+}
+}
+
+function render(game){
+const dealer=game.dealer_cards||[];
+
+$("dealerCards").innerHTML=dealer.map(cardHTML).join("");
+$("dealerTotal").textContent=game.status==="finished"
+?"Toplam: "+(game.result?.dealer_total??handTotal(dealer))
+:"";
+
+const hands=game.player_hands||[];
+
+$("playerHands").innerHTML=hands.map((hand,index)=>{
+const cards=hand.cards||[];
+const total=handTotal(cards);
+const result=game.result?.hands?.[index]?.outcome;
+
+return `
+<div class="hand-area ${game.status==="playing"&&index===game.active_hand?"active-hand":""}">
+<div class="hand-title">OYUNCU ${hands.length>1?"EL "+(index+1):""}</div>
+<div class="cards">${cards.map(cardHTML).join("")}</div>
+<div class="total">Toplam: ${total}${total>21?" — YANDIN":""}</div>
+${game.status==="finished"&&result?`<div class="total">Sonuç: ${result}</div>`:""}
+</div>`;
+}).join("");
+
+const playing=game.status==="playing";
+
+$("betArea").classList.toggle("hidden",playing);
+$("gameActions").classList.toggle("hidden",!playing);
+
+if(playing){
+const hand=hands[game.active_hand]||{};
+const cards=hand.cards||[];
+
+$("doubleBtn").disabled=cards.length!==2||!!hand.split_hand||!!hand.finished;
+$("splitBtn").disabled=hands.length!==1||cards.length!==2||
+cards[0]?.rank!==cards[1]?.rank||!!hand.finished;
+}else{
+$("doubleBtn").disabled=true;
+$("splitBtn").disabled=true;
+}
+}
+
+async function loadGame(){
+const {data,error}=await supabase.rpc("blackjack_get_game");
+
+if(error){
+message(error.message);
+return null;
+}
+
+if(data.status==="no_game"){
+$("betArea").classList.remove("hidden");
+$("gameActions").classList.add("hidden");
+return null;
+}
+
+render(data);
+
+if(data.status==="finished"){
+message("Oyun tamamlandı. Ödeme: "+
+Number(data.result?.total_payout||0).toLocaleString("tr-TR")+" AC");
+}else{
+message("Sıra sende! Hamleni seç.");
+}
+
+return data;
+}
+
+async function startGame(){
+if(busy)return;
+
+const bet=Number($("bet").value);
+
+if(!Number.isInteger(bet)||bet<2||bet%2!==0){
+message("Bahis en az 2 AC ve çift sayı olmalı.");
+return;
+}
+
+busy=true;
+$("startBtn").disabled=true;
+message("Kartlar dağıtılıyor...");
+
+const {error}=await supabase.rpc("blackjack_start_game",{p_bet:bet});
+
+if(error){
+message(error.message);
+}else{
+const game=await loadGame();
+if(game?.status==="playing"){
+message("Kartlar dağıtıldı. Sıra sende!");
+}
+}
+
+await refreshBalance();
+busy=false;
+$("startBtn").disabled=false;
+}
+
+async function playAction(action){
+if(busy)return;
+busy=true;
+
+const {data,error}=await supabase.rpc("blackjack_action",{
+p_action:action
+});
+
+if(error){
+message(error.message);
+}else{
+const game=await loadGame();
+
+if(game?.status==="finished"){
+message("El tamamlandı! Sonuç: "+
+(data.hands||[]).map(h=>h.outcome).join(" / "));
+}
+}
+
+await refreshBalance();
+busy=false;
+}
+
+async function extraAction(action){
+if(busy)return;
+busy=true;
+
+const {error}=await supabase.rpc("blackjack_extra_action",{
+p_action:action
+});
+
+if(error){
+message(error.message);
+}else if(action==="double"){
+const result=await supabase.rpc("blackjack_action",{
+p_action:"stand"
+});
+
+if(result.error)message(result.error.message);
+else await loadGame();
+}else{
+await loadGame();
+message("Kartlar iki ele ayrıldı!");
+}
+
+await refreshBalance();
+busy=false;
+}
+
+window.startGame=startGame;
+window.playAction=playAction;
+window.extraAction=extraAction;
+
+const {data:{user}}=await supabase.auth.getUser();
+
+if(!user){
+message("Blackjack oynamak için önce giriş yapmalısın.");
+$("startBtn").disabled=true;
+}else{
+await refreshBalance();
+await loadGame();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b12">
+    <title>XOX — ARMOO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .xox-page {
+            width: min(100% - 36px, 1000px);
+            margin: 65px auto 100px;
+        }
+
+        .xox-back {
+            display: inline-flex;
+            color: #a8aabc;
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .xox-heading {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .xox-heading .eyebrow {
+            color: #a78bfa;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .xox-heading h1 {
+            font-size: clamp(36px, 6vw, 58px);
+            font-weight: 900;
+            letter-spacing: -3px;
+            margin: 12px 0;
+        }
+
+        .xox-heading h1 span {
+            color: #a78bfa;
+        }
+
+        .xox-heading p {
+            color: #9295a9;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .xox-panel {
+            background: rgba(17, 20, 34, .88);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 22px;
+            padding: 28px;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: 0 25px 80px rgba(0,0,0,.22);
+        }
+
+        .xox-lobby-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .xox-action-card {
+            border: 1px solid rgba(255,255,255,.09);
+            background: rgba(255,255,255,.025);
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .xox-action-card h3 {
+            font-size: 17px;
+            margin: 0 0 8px;
+        }
+
+        .xox-action-card p {
+            color: #9295a9;
+            font-size: 12px;
+            line-height: 1.6;
+            min-height: 40px;
+            margin: 0 0 18px;
+        }
+
+        .xox-action-card input {
+            width: 100%;
+            box-sizing: border-box;
+            height: 45px;
+            border-radius: 9px;
+            border: 1px solid rgba(255,255,255,.12);
+            background: #0b0e18;
+            color: white;
+            padding: 0 12px;
+            outline: none;
+            margin-bottom: 12px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .xox-action-card input:focus {
+            border-color: #9472f2;
+        }
+
+        .xox-action-card button {
+            width: 100%;
+            min-height: 44px;
+            border: 0;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .xox-create-button {
+            background: linear-gradient(135deg, #9a76ff, #7049dc);
+            color: white;
+        }
+
+        .xox-join-button {
+            background: rgba(255,255,255,.08);
+            color: white;
+            border: 1px solid rgba(255,255,255,.1) !important;
+        }
+
+        .xox-message {
+            text-align: center;
+            color: #a7a9ba;
+            font-size: 13px;
+            margin: 20px 0 0;
+            min-height: 20px;
+            line-height: 1.6;
+        }
+
+        .xox-message.error {
+            color: #ff7777;
+        }
+
+        .xox-message.success {
+            color: #70dfaa;
+        }
+
+        .xox-game {
+            display: none;
+            max-width: 650px;
+            margin: 25px auto 0;
+        }
+
+        .xox-room-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding: 14px 17px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 13px;
+            background: rgba(255,255,255,.025);
+        }
+
+        .xox-room-info small {
+            display: block;
+            color: #9295a9;
+            font-size: 10px;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .xox-room-code {
+            color: #d4c2ff;
+            font-weight: 900;
+            font-size: 19px;
+            letter-spacing: 3px;
+        }
+
+        .xox-copy {
+            border: 1px solid rgba(167,139,250,.3);
+            background: rgba(167,139,250,.1);
+            color: #c9b7ff;
+            border-radius: 8px;
+            padding: 9px 13px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* ODA SKOR TABLOSU */
+        .xox-scoreboard {
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+            background: rgba(255,255,255,.025);
+        }
+
+        .xox-scoreboard-title {
+            color: #9295a9;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .xox-score-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .xox-score-player {
+            text-align: center;
+            min-width: 0;
+        }
+
+        .xox-score-name {
+            color: #c7c9d8;
+            font-size: 12px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+            margin-bottom: 7px;
+        }
+
+        .xox-score-number {
+            font-size: 34px;
+            font-weight: 900;
+            line-height: 1.2;
+            color: #bda5ff;
+        }
+
+        .xox-score-player:last-child .xox-score-number {
+            color: #65d9ee;
+        }
+
+        .xox-score-separator {
+            color: #666b80;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .xox-score-details {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255,255,255,.07);
+            margin-top: 16px;
+            padding-top: 14px;
+        }
+
+        .xox-score-detail {
+            text-align: center;
+            color: #9295a9;
+            font-size: 11px;
+        }
+
+        .xox-score-detail strong {
+            display: block;
+            color: white;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .xox-players {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .xox-player {
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 13px;
+            padding: 15px;
+            background: rgba(255,255,255,.025);
+            min-width: 0;
+        }
+
+        .xox-player.active {
+            border-color: rgba(167,139,250,.55);
+            background: rgba(167,139,250,.07);
+        }
+
+        .xox-player-label {
+            color: #9295a9;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .xox-player-name {
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .xox-player-symbol {
+            color: #a78bfa;
+            font-size: 23px;
+            font-weight: 900;
+            float: right;
+        }
+
+        .xox-status {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 800;
+            margin: 22px 0;
+            color: #d4c2ff;
+            min-height: 22px;
+        }
+
+        .xox-board {
+            width: min(100%, 390px);
+            aspect-ratio: 1;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .xox-cell {
+            border: 1px solid rgba(255,255,255,.09);
+            background: linear-gradient(145deg, #171b2c, #101321);
+            border-radius: 16px;
+            color: white;
+            font-size: clamp(38px, 10vw, 64px);
+            font-weight: 900;
+            cursor: pointer;
+            transition: .18s ease;
+        }
+
+        .xox-cell:not(:disabled):hover {
+            border-color: #a78bfa;
+            background: rgba(167,139,250,.12);
+            transform: translateY(-2px);
+        }
+
+        .xox-cell:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+
+        .xox-cell.symbol-x {
+            color: #a78bfa;
+        }
+
+        .xox-cell.symbol-o {
+            color: #65d9ee;
+        }
+
+        .xox-game-buttons {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .xox-secondary-button,
+        .xox-rematch-button {
+            border: 1px solid rgba(255,255,255,.12);
+            background: rgba(255,255,255,.05);
+            color: #ddd;
+            border-radius: 9px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .xox-rematch-button {
+            background: linear-gradient(135deg, #9a76ff, #7049dc);
+            color: white;
+            border: none;
+        }
+
+        .xox-rematch-button:disabled,
+        .xox-secondary-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .xox-info {
+            color: #777d91;
+            text-align: center;
+            font-size: 11px;
+            margin-top: 24px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .xox-page {
+                margin-top: 35px;
+            }
+
+            .xox-panel {
+                padding: 16px;
+            }
+
+            .xox-lobby-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .xox-action-card p {
+                min-height: auto;
+            }
+
+            .xox-board {
+                gap: 7px;
+            }
+
+            .xox-cell {
+                border-radius: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">ARM<span>OO</span><i>.</i></a>
+
+    <nav class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="index.html#games" class="active">Oyunlar</a>
+        <a href="index.html#community">Topluluk</a>
+        <a href="index.html#leaderboard">Sıralama</a>
+    </nav>
+
+    <div class="nav-actions">
+        <div id="guestArea" class="guest-area">
+            <button id="loginButton" class="btn-login">Giriş Yap</button>
+            <button id="registerButton" class="btn-primary">Hesap Oluştur</button>
+        </div>
+
+        <div id="userArea" class="user-area" hidden>
+            <div class="nav-user-balance" id="navBalance">
+                <span class="balance-icon">✦</span>
+                <span id="navBalanceValue" class="balance-value">— AC</span>
+            </div>
+            <a id="profileLink" href="profile.html" class="profile-nav-link">Profilim</a>
+            <span id="welcomeUser" class="welcome-user"></span>
+            <button id="logoutButton" class="btn-login">Çıkış</button>
+        </div>
+    </div>
+</header>
+
+<main class="xox-page">
+
+    <a href="index.html#games" class="xox-back">← Oyun Merkezine dön</a>
+
+    <div class="xox-heading">
+        <span class="eyebrow">ARMOO MULTIPLAYER</span>
+        <h1>XOX<span>.</span></h1>
+        <p>Arkadaşını davet et, odanı oluştur ve zekânı konuştur.<br>İlk üçlü sırayı yakalayan kazanır.</p>
+    </div>
+
+    <section class="xox-panel" id="xoxLobby">
+
+        <div class="xox-lobby-actions">
+
+            <div class="xox-action-card">
+                <h3>Yeni Oda Oluştur</h3>
+                <p>Yeni bir oyun odası kur ve arkadaşına oda kodunu gönder.</p>
+                <button class="xox-create-button" id="createRoomButton">
+                    ODA OLUŞTUR
+                </button>
+            </div>
+
+            <div class="xox-action-card">
+                <h3>Odaya Katıl</h3>
+                <p>Arkadaşının gönderdiği 6 haneli oda kodunu gir.</p>
+                <input
+                    type="text"
+                    id="roomCodeInput"
+                    maxlength="6"
+                    placeholder="ÖRN: A1B2C3"
+                    autocomplete="off"
+                >
+                <button class="xox-join-button" id="joinRoomButton">
+                    ODAYA KATIL
+                </button>
+            </div>
+
+        </div>
+
+        <p class="xox-message" id="xoxMessage">
+            Oyun oynamak için önce hesabına giriş yapmalısın.
+        </p>
+
+    </section>
+
+    <section class="xox-game" id="xoxGame">
+
+        <div class="xox-room-info">
+            <div>
+                <small>ODA KODU</small>
+                <div class="xox-room-code" id="roomCodeDisplay">------</div>
+            </div>
+            <button class="xox-copy" id="copyRoomButton">KODU KOPYALA</button>
+        </div>
+
+        <!-- ODA BOYUNCA TOPLAM SKOR -->
+        <section class="xox-scoreboard">
+            <div class="xox-scoreboard-title">ODA SKORU · TÜM MAÇLAR</div>
+
+            <div class="xox-score-grid">
+                <div class="xox-score-player">
+                    <div class="xox-score-name" id="player1ScoreName">OYUNCU 1 · X</div>
+                    <div class="xox-score-number" id="player1Wins">0</div>
+                </div>
+
+                <div class="xox-score-separator">:</div>
+
+                <div class="xox-score-player">
+                    <div class="xox-score-name" id="player2ScoreName">OYUNCU 2 · O</div>
+                    <div class="xox-score-number" id="player2Wins">0</div>
+                </div>
+            </div>
+
+            <div class="xox-score-details">
+                <div class="xox-score-detail">
+                    Beraberlik
+                    <strong id="drawCount">0</strong>
+                </div>
+
+                <div class="xox-score-detail">
+                    Toplam maç
+                    <strong id="totalMatches">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <div class="xox-players">
+
+            <div class="xox-player" id="player1Card">
+                <div class="xox-player-label">OYUNCU 1</div>
+                <span class="xox-player-symbol">X</span>
+                <div class="xox-player-name" id="player1Name">Bekleniyor...</div>
+            </div>
+
+            <div class="xox-player" id="player2Card">
+                <div class="xox-player-label">OYUNCU 2</div>
+                <span class="xox-player-symbol">O</span>
+                <div class="xox-player-name" id="player2Name">Rakip bekleniyor...</div>
+            </div>
+
+        </div>
+
+        <div class="xox-status" id="xoxStatus">
+            Rakip oyuncu bekleniyor...
+        </div>
+
+        <div class="xox-board" id="xoxBoard">
+            <button class="xox-cell" data-cell="0" disabled></button>
+            <button class="xox-cell" data-cell="1" disabled></button>
+            <button class="xox-cell" data-cell="2" disabled></button>
+            <button class="xox-cell" data-cell="3" disabled></button>
+            <button class="xox-cell" data-cell="4" disabled></button>
+            <button class="xox-cell" data-cell="5" disabled></button>
+            <button class="xox-cell" data-cell="6" disabled></button>
+            <button class="xox-cell" data-cell="7" disabled></button>
+            <button class="xox-cell" data-cell="8" disabled></button>
+        </div>
+
+        <div class="xox-game-buttons">
+            <button class="xox-rematch-button" id="rematchButton" hidden>
+                TEKRAR OYNA
+            </button>
+
+            <button class="xox-secondary-button" id="leaveRoomButton">
+                LOBİYE DÖN
+            </button>
+        </div>
+
+        <p class="xox-info">
+            Bu oyun eğlence amaçlıdır. AC veya gerçek para kullanılmaz.
+            Oda skoru tüm maçlar boyunca korunur.
+        </p>
+
+    </section>
+
+</main>
+
+<div class="modal-overlay" id="loginModal" hidden>
+    <div class="auth-modal">
+        <button class="modal-close" id="closeLogin">×</button>
+
+        <div id="loginView">
+            <span class="eyebrow">WELCOME BACK</span>
+            <h2>Tekrar hoş geldin.</h2>
+            <p>Armoo hesabına giriş yap.</p>
+
+            <form id="loginForm">
+                <label for="loginEmail">E-posta adresi</label>
+                <input type="email" id="loginEmail" placeholder="ornek@mail.com" required>
+
+                <label for="loginPassword">Şifre</label>
+                <input type="password" id="loginPassword" placeholder="Şifren" required>
+
+                <button type="submit" class="btn-primary auth-submit">Giriş Yap</button>
+            </form>
+
+            <div class="auth-switch">
+                Hesabın yok mu? <button id="showRegister">Kayıt ol</button>
+            </div>
+        </div>
+
+        <div id="registerView" hidden>
+            <span class="eyebrow">JOIN ARMOO</span>
+            <h2>Aramıza katıl.</h2>
+            <p>Hesabını oluştur ve topluluğa katıl.</p>
+
+            <form id="registerForm">
+                <label for="registerUsername">Kullanıcı adı</label>
+                <input type="text" id="registerUsername" placeholder="Kullanıcı adın" minlength="3" required>
+
+                <label for="registerEmail">E-posta adresi</label>
+                <input type="email" id="registerEmail" placeholder="ornek@mail.com" required>
+
+                <label for="registerPassword">Şifre</label>
+                <input type="password" id="registerPassword" placeholder="En az 6 karakter" minlength="6" required>
+
+                <label for="registerPasswordRepeat">Şifre tekrar</label>
+                <input type="password" id="registerPasswordRepeat" placeholder="Şifreni tekrar yaz" minlength="6" required>
+
+                <button type="submit" class="btn-primary auth-submit">Hesap Oluştur</button>
+            </form>
+
+            <div class="auth-switch">
+                Zaten hesabın var mı? <button id="showLogin">Giriş yap</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="xox.js"></script>
+
+</body>
+</html>

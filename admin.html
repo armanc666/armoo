@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armoo | Yönetim Paneli</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #090b12;
+            color: #f1f3fa;
+            font-family: Inter, Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        button, input, select { font: inherit; }
+
+        button { cursor: pointer; }
+
+        .topbar {
+            height: 72px;
+            border-bottom: 1px solid #222638;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: #0d101a;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #a78bfa;
+        }
+
+        .brand span { color: #fff; }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-actions a, .top-actions button {
+            color: #c4c9d8;
+            text-decoration: none;
+            background: #171b29;
+            border: 1px solid #292f43;
+            border-radius: 9px;
+            padding: 10px 14px;
+        }
+
+        .top-actions button:hover,
+        .top-actions a:hover { border-color: #8b5cf6; }
+
+        .container {
+            width: min(1200px, 92%);
+            margin: 38px auto;
+        }
+
+        .heading {
+            margin-bottom: 28px;
+        }
+
+        .heading small {
+            color: #a78bfa;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .heading h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin: 9px 0;
+        }
+
+        .heading p { color: #858da3; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .stat {
+            background: #111522;
+            border: 1px solid #252b3d;
+            border-radius: 15px;
+            padding: 21px;
+        }
+
+        .stat span {
+            display: block;
+            color: #8b94aa;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .stat strong {
+            font-size: 27px;
+        }
+
+        .panel {
+            background: #111522;
+            border: 1px solid #252b3d;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .panel-header h2 { font-size: 19px; }
+
+        .panel-header p {
+            color: #858da3;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .search {
+            width: min(320px, 100%);
+            padding: 12px 14px;
+            background: #090d17;
+            color: white;
+            border: 1px solid #30364a;
+            border-radius: 9px;
+            outline: none;
+        }
+
+        .search:focus, input:focus, select:focus {
+            border-color: #8b5cf6;
+        }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        th {
+            color: #818ba3;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 13px 10px;
+            border-bottom: 1px solid #292f40;
+        }
+
+        td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #202638;
+            vertical-align: middle;
+            font-size: 13px;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 160px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #252b40;
+        }
+
+        .username { font-weight: 800; }
+
+        .user-id {
+            color: #737e96;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .role {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 7px;
+            background: #24283a;
+            color: #c4c9da;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .5px;
+        }
+
+        .role-founder { background: #392c17; color: #f6c66a; }
+        .role-admin { background: #33234c; color: #c7a5ff; }
+        .role-moderator { background: #18384a; color: #7dd3fc; }
+        .role-vip { background: #45213b; color: #f0abfc; }
+
+        select, input {
+            background: #090d17;
+            color: #f1f3fa;
+            border: 1px solid #30364a;
+            border-radius: 8px;
+            padding: 9px;
+            outline: none;
+        }
+
+        .role-select { min-width: 125px; }
+
+        .balance {
+            color: #a78bfa;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 13px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .btn-purple { background: #7547d8; }
+        .btn-purple:hover { background: #885bea; }
+
+        .btn-dark {
+            background: #252b3d;
+            border: 1px solid #343b50;
+        }
+
+        .btn-green { background: #176b50; }
+        .btn-red { background: #8c3446; }
+
+        .btn:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .balance-actions {
+            display: flex;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .balance-actions button {
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+
+        .empty, .loading {
+            text-align: center;
+            padding: 35px 10px;
+            color: #858da3;
+        }
+
+        .message {
+            display: none;
+            margin-bottom: 18px;
+            padding: 13px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .message.success {
+            display: block;
+            background: #123a2d;
+            color: #8be2b7;
+        }
+
+        .message.error {
+            display: block;
+            background: #421e29;
+            color: #ff9eae;
+        }
+
+        .transaction-amount.plus { color: #70dfaa; font-weight: 900; }
+        .transaction-amount.minus { color: #ff8c9b; font-weight: 900; }
+
+        .footer {
+            text-align: center;
+            color: #596177;
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: #000b;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 10;
+        }
+
+        .modal.show { display: flex; }
+
+        .modal-box {
+            width: min(430px, 100%);
+            background: #151a29;
+            border: 1px solid #343b50;
+            border-radius: 17px;
+            padding: 24px;
+        }
+
+        .modal-box h2 { margin-bottom: 8px; }
+
+        .modal-box p {
+            color: #8992a8;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .modal-box label {
+            display: block;
+            color: #aab2c5;
+            font-size: 12px;
+            margin: 14px 0 7px;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 12px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-actions button { flex: 1; }
+
+        @media (max-width: 700px) {
+            .stats { grid-template-columns: 1fr; }
+            .container { margin-top: 25px; }
+            .panel { padding: 15px; }
+            .topbar { padding: 0 4%; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">ARMOO<span>.</span></div>
+    <div class="top-actions">
+        <a href="index.html">Siteye dön</a>
+        <button id="logoutButton">Çıkış yap</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <small>✦ YÖNETİM MERKEZİ</small>
+        <h1>Kontrol Paneli</h1>
+        <p>Armoo topluluğunu, kullanıcıları ve sanal AC sistemini yönet.</p>
+    </section>
+
+    <div id="message" class="message"></div>
+
+    <section class="stats">
+        <div class="stat">
+            <span>TOPLAM KULLANICI</span>
+            <strong id="totalUsers">—</strong>
+        </div>
+        <div class="stat">
+            <span>TOPLAM AC BAKİYESİ</span>
+            <strong id="totalBalance">—</strong>
+        </div>
+        <div class="stat">
+            <span>SON İŞLEMLER</span>
+            <strong id="totalTransactions">—</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>✦ Kullanıcı Yönetimi</h2>
+                <p>Üyeleri görüntüle, rollerini ve AC bakiyelerini yönet.</p>
+            </div>
+            <input id="searchInput" class="search" type="search"
+                placeholder="Kullanıcı ara...">
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>KULLANICI</th>
+                        <th>ROL</th>
+                        <th>AC BAKİYESİ</th>
+                        <th>ROL YÖNETİMİ</th>
+                        <th>AC İŞLEMLERİ</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTable">
+                    <tr><td colspan="5" class="loading">Kullanıcılar yükleniyor...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>↗ AC İşlem Geçmişi</h2>
+                <p>Son 100 bakiye hareketi.</p>
+            </div>
+            <button class="btn btn-dark" id="refreshButton">Yenile</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>KULLANICI</th>
+                        <th>İŞLEMİ YAPAN</th>
+                        <th>MİKTAR</th>
+                        <th>İŞLEM SONRASI BAKİYE</th>
+                        <th>AÇIKLAMA</th>
+                        <th>TARİH</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionsTable">
+                    <tr><td colspan="6" class="loading">İşlemler yükleniyor...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    ARMOO © 2026 · Yönetim sistemi
+</footer>
+
+<div class="modal" id="balanceModal">
+    <div class="modal-box">
+        <h2 id="balanceModalTitle">AC İşlemi</h2>
+        <p id="balanceModalUser">Kullanıcı bakiyesi düzenleniyor.</p>
+
+        <form id="balanceForm">
+            <label for="balanceAmount">AC miktarı</label>
+            <input id="balanceAmount" type="number" min="1"
+                max="1000000000" step="1" required placeholder="Örn. 500">
+
+            <label for="balanceReason">İşlem açıklaması</label>
+            <input id="balanceReason" type="text" minlength="3"
+                maxlength="200" required placeholder="Örn. Etkinlik ödülü">
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-dark" id="cancelBalance">Vazgeç</button>
+                <button type="submit" class="btn btn-purple" id="confirmBalance">Onayla</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>

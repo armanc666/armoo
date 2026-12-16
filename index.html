@@ -4,308 +4,426 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Armoo | Roleplay Community</title>
+    <meta name="theme-color" content="#090b12">
+    <title>ARMOO — Gaming Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-</head>
 
+    <style>
+        .nav-user-balance {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 38px;
+            padding: 0 13px;
+            margin-right: 10px;
+            border: 1px solid rgba(225, 179, 91, .28);
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(225, 179, 91, .13), rgba(180, 129, 47, .07));
+            color: #f2c978;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .nav-user-balance .balance-icon {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .nav-user-balance .balance-value {
+            color: #ffe0a0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .game-card.game-available {
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: transform .25s ease, border-color .25s ease;
+        }
+
+        .game-card.game-available:hover {
+            transform: translateY(-6px);
+        }
+
+        .game-card.game-available .game-cover {
+            position: relative;
+        }
+
+        .game-card.game-available .soon {
+            color: #9df5c2;
+            border: 1px solid rgba(91, 220, 153, .35);
+            background: rgba(40, 180, 105, .12);
+        }
+
+        .game-card.game-available:hover .game-cover::after {
+            opacity: 1;
+        }
+
+        .game-card.game-available .game-cover::after {
+            content: "OYNA ↗";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(8, 10, 18, .72);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: opacity .25s ease;
+        }
+
+        @media (max-width: 650px) {
+            .nav-user-balance {
+                min-height: 34px;
+                padding: 0 9px;
+                margin-right: 6px;
+                gap: 5px;
+                font-size: 12px;
+            }
+
+            .game-card.game-available .game-cover::after {
+                opacity: 1;
+                inset: auto 10px 10px auto;
+                padding: 7px 10px;
+                border-radius: 8px;
+                font-size: 11px;
+                background: rgba(8, 10, 18, .85);
+            }
+        }
+    </style>
+</head>
 <body>
 
-    <!-- ÜST MENÜ -->
-    <header class="navbar">
-        <div class="logo">AR<span>MOO</span></div>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
 
-        <nav>
-            <a href="#">Ana Sayfa</a>
-            <a href="#">Forum</a>
-            <a href="#">Topluluk</a>
-            <a href="#">Hakkımızda</a>
-        </nav>
+<header class="navbar">
+    <a href="index.html" class="logo">ARM<span>OO</span><i>.</i></a>
 
-        <div class="nav-buttons">
-            <button class="login-btn" id="loginButton">Giriş Yap</button>
-            <button class="register-btn" id="registerButton">Kayıt Ol</button>
+    <nav class="nav-links">
+        <a href="index.html" class="active">Ana Sayfa</a>
+        <a href="#games">Oyunlar</a>
+        <a href="#community">Topluluk</a>
+        <a href="#leaderboard">Sıralama</a>
+    </nav>
 
-            <div class="user-area" id="userArea" hidden>
-                <span id="welcomeUser"></span>
-
-                <!-- BİLDİRİMLER -->
-                <div class="notification-wrapper" id="notificationWrapper">
-                    <button type="button" class="notification-button"
-                        id="notificationButton" title="Bildirimler">
-
-                        <svg class="notification-bell" viewBox="0 0 24 24" fill="none">
-                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"
-                                stroke="currentColor" stroke-width="1.8"
-                                stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M10 21h4" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round"/>
-                        </svg>
-
-                        <span class="notification-count" id="notificationCount" hidden>0</span>
-                    </button>
-
-                    <div class="notification-panel" id="notificationPanel" hidden>
-                        <div class="notification-heading">
-                            <h3>Bildirimler</h3>
-                            <button type="button" id="markAllRead">
-                                Tümünü okundu işaretle
-                            </button>
-                        </div>
-
-                        <div id="notificationsList">
-                            <p class="no-notifications">Bildirimler yükleniyor...</p>
-                        </div>
-                    </div>
-                </div>
-
-                <button id="logoutButton">Çıkış Yap</button>
-            </div>
+    <div class="nav-actions">
+        <div id="guestArea" class="guest-area">
+            <button id="loginButton" class="btn-login">Giriş Yap</button>
+            <button id="registerButton" class="btn-primary">Hesap Oluştur</button>
         </div>
-    </header>
 
-    <!-- KARŞILAMA ALANI -->
+        <div id="userArea" class="user-area" hidden>
+            <div id="navBalance" class="nav-user-balance" title="Sanal AC bakiyen">
+                <span class="balance-icon">✦</span>
+                <span id="navBalanceValue" class="balance-value">— AC</span>
+            </div>
+            <a id="profileLink" href="profile.html" class="profile-nav-link">Profilim</a>
+            <span id="welcomeUser" class="welcome-user"></span>
+            <button id="logoutButton" class="btn-login">Çıkış</button>
+        </div>
+    </div>
+</header>
+
+<main>
+
     <section class="hero">
-        <div class="hero-content">
-            <span class="hero-label">ROLEPLAY COMMUNITY</span>
-            <h1>Hikâyeni <span>sen yaz.</span></h1>
+        <div class="hero-copy">
+            <div class="hero-badge"><span></span> THE NEXT LEVEL COMMUNITY</div>
+            <h1>Oyun sadece<br>başlangıç.<br><em>Birlikte daha fazlası.</em></h1>
+            <p>Arkadaşlarınla buluş, oyunlara katıl, rekabet et ve kendi hikâyeni Armoo'da yaz.</p>
 
-            <p>
-                Karakterini oluştur, topluluğa katıl ve kendi hikâyeni
-                Armoo dünyasında yaşat.
-            </p>
+            <div class="hero-buttons">
+                <button id="heroJoinButton" class="btn-primary btn-big">Armoo'ya Katıl <span>↗</span></button>
+                <a href="#games" class="btn-outline btn-big">Oyunları Keşfet</a>
+            </div>
 
-            <button class="hero-btn">Topluluğa Katıl</button>
+            <div class="hero-caption">
+                <span class="caption-line"></span>
+                <span>OYUNCULAR İÇİN TASARLANDI.</span>
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <div class="art-circle circle-large"></div>
+            <div class="art-circle circle-small"></div>
+            <div class="art-ring ring-one"></div>
+            <div class="art-ring ring-two"></div>
+
+            <div class="art-core">
+                <div class="core-symbol">A<span>.</span></div>
+                <div class="core-name">ARMOO</div>
+                <div class="core-subtitle">PLAY DIFFERENT</div>
+            </div>
+
+            <div class="art-chip chip-top">
+                <span class="chip-icon">🎮</span>
+                <div><b>GAME CENTER</b><small>Oyun zamanı</small></div>
+            </div>
+
+            <div class="art-chip chip-bottom">
+                <span class="chip-icon">🏆</span>
+                <div><b>LEADERBOARD</b><small>Zirveye oyna</small></div>
+            </div>
         </div>
     </section>
 
-    <!-- İSTATİSTİKLER -->
-    <section class="stats">
-        <div class="stat-box">
-            <h2>1.250</h2>
-            <p>Toplam Üye</p>
+    <section class="community section-wrap" id="community">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR SPACE</span>
+                <h2>Her şey tek bir yerde.</h2>
+                <p>Armoo deneyiminin kapılarını keşfet.</p>
+            </div>
+            <span class="heading-decoration">01 / 03</span>
         </div>
 
-        <div class="stat-box">
-            <h2>8.420</h2>
-            <p>Forum Gönderisi</p>
-        </div>
-
-        <div class="stat-box">
-            <h2>326</h2>
-            <p>Bugünkü Ziyaretçi</p>
-        </div>
-
-        <div class="stat-box">
-            <h2>24/7</h2>
-            <p>Topluluk</p>
-        </div>
-    </section>
-
-    <!-- ANA İÇERİK -->
-    <main class="main-container">
-
-        <aside class="sidebar">
-            <h3>FORUM KATEGORİLERİ</h3>
-
-            <a href="#">Genel Sohbet</a>
-            <a href="#">Duyurular</a>
-            <a href="#">Karakter Hikâyeleri</a>
-            <a href="#">Ekran Görüntüleri</a>
-            <a href="#">Topluluk Etkinlikleri</a>
-            <a href="#">Yardım ve Destek</a>
-        </aside>
-
-        <section class="forum-content">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Son Tartışmalar</h2>
-                    <p>Toplulukta neler konuşuluyor?</p>
+        <div class="access-grid">
+            <a href="profile.html" class="access-card access-profile">
+                <div class="access-top">
+                    <span class="access-icon">♙</span>
+                    <span class="access-arrow">↗</span>
                 </div>
+                <div class="access-text">
+                    <span class="eyebrow">PERSONAL SPACE</span>
+                    <h3>Profilim</h3>
+                    <p>Profilini düzenle, başarılarını ve istatistiklerini görüntüle.</p>
+                </div>
+                <div class="card-bottom-line"></div>
+            </a>
 
-                <button class="new-topic-btn">+ Yeni Konu</button>
+            <a href="#games" class="access-card access-games">
+                <div class="access-top">
+                    <span class="access-icon">🎮</span>
+                    <span class="access-arrow">↗</span>
+                </div>
+                <div class="access-text">
+                    <span class="eyebrow">PLAY NOW</span>
+                    <h3>Oyun Merkezi</h3>
+                    <p>Tek başına veya arkadaşlarınla oynayabileceğin oyunları keşfet.</p>
+                </div>
+                <div class="card-bottom-line"></div>
+            </a>
+
+            <a href="#leaderboard" class="access-card access-rank">
+                <div class="access-top">
+                    <span class="access-icon">🏆</span>
+                    <span class="access-arrow">↗</span>
+                </div>
+                <div class="access-text">
+                    <span class="eyebrow">COMPETE</span>
+                    <h3>Liderlik Tablosu</h3>
+                    <p>Diğer oyuncularla yarış ve başarılarını göster.</p>
+                </div>
+                <div class="card-bottom-line"></div>
+            </a>
+        </div>
+    </section>
+
+    <section class="games section-wrap" id="games">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">THE GAME COLLECTION</span>
+                <h2>Oyun Merkezi<span class="purple-dot">.</span></h2>
+                <p>Yeni oyunlar, yeni rekabetler, yeni maceralar.</p>
+            </div>
+            <span class="heading-decoration">02 / 03</span>
+        </div>
+
+        <div class="game-category">
+            <div class="category-title">
+                <div class="category-index">01</div>
+                <div><h3>AC Oyunları</h3><p>Sadece sanal puanlarla eğlence.</p></div>
+                <span class="category-label">VIRTUAL GAMES</span>
             </div>
 
-            <div id="topicsList">
-                <p>Konular yükleniyor...</p>
+            <div class="games-grid">
+
+                <a href="blackjack.html" class="game-card game-available" aria-label="Blackjack oyna">
+                    <div class="game-cover cover-blackjack">
+                        <span class="cover-symbol">♠</span>
+                        <span class="cover-small">BLACKJACK</span>
+                        <span class="cover-number">21</span>
+                    </div>
+                    <div class="game-details">
+                        <div><h4>Blackjack</h4><p>Stratejini kullan.</p></div>
+                        <span class="soon">OYNA ↗</span>
+                    </div>
+                </a>
+
+                <article class="game-card">
+                    <div class="game-cover cover-mines">
+                        <span class="cover-symbol">✳</span><span class="cover-small">MINES</span>
+                        <span class="cover-number">✦</span>
+                    </div>
+                    <div class="game-details"><div><h4>Mines</h4><p>Doğru kareleri bul.</p></div><span class="soon">YAKINDA</span></div>
+                </article>
+
+                <article class="game-card">
+                    <div class="game-cover cover-dice">
+                        <span class="cover-symbol">⚄</span><span class="cover-small">DICE</span>
+                        <span class="cover-number">⚅</span>
+                    </div>
+                    <div class="game-details"><div><h4>Zar</h4><p>Şansını dene.</p></div><span class="soon">YAKINDA</span></div>
+                </article>
+
+                <article class="game-card">
+                    <div class="game-cover cover-rise">
+                        <span class="cover-symbol">↗</span><span class="cover-small">MULTIPLIER</span>
+                        <span class="cover-number">×</span>
+                    </div>
+                    <div class="game-details"><div><h4>Multiplier</h4><p>Çarpanı takip et.</p></div><span class="soon">YAKINDA</span></div>
+                </article>
+
+            </div>
+        </div>
+
+        <div class="game-category">
+            <div class="category-title">
+                <div class="category-index">02</div>
+                <div><h3>Multiplayer Oyunlar</h3><p>Arkadaşlarınla aynı masada buluş.</p></div>
+                <span class="category-label">PLAY TOGETHER</span>
             </div>
 
-        </section>
+            <div class="games-grid">
 
-        <aside class="right-sidebar">
+                <a href="pool.html" class="game-card game-available" aria-label="8 Ball Pool oyna">
+                    <div class="game-cover cover-pool">
+                        <span class="cover-symbol">🎱</span>
+                        <span class="cover-small">BILLIARDS</span>
+                        <span class="cover-number">8</span>
+                    </div>
+                    <div class="game-details">
+                        <div><h4>8 Ball Pool</h4><p>Bilardoda kapış.</p></div>
+                        <span class="soon">OYNA ↗</span>
+                    </div>
+                </a>
 
-            <div class="info-card">
-                <h3>TOPLULUK DURUMU</h3>
-                <p><span class="online-dot"></span> Sistem aktif</p>
-                <p>Yeni üyelerimizi bekliyoruz.</p>
+                <article class="game-card">
+                    <div class="game-cover cover-chess"><span class="cover-symbol">♞</span><span class="cover-small">CHESS</span><span class="cover-number">♜</span></div>
+                    <div class="game-details"><div><h4>Satranç</h4><p>Zekânı konuştur.</p></div><span class="soon">YAKINDA</span></div>
+                </article>
+
+                <a href="xox.html" class="game-card game-available" aria-label="XOX oyununu oyna">
+                    <div class="game-cover cover-xox">
+                        <span class="cover-symbol">✕ ○</span>
+                        <span class="cover-small">TIC TAC TOE</span>
+                        <span class="cover-number">XO</span>
+                    </div>
+                    <div class="game-details">
+                        <div><h4>XOX</h4><p>Rakibini alt et.</p></div>
+                        <span class="soon">OYNA ↗</span>
+                    </div>
+                </a>
+
+                <article class="game-card">
+                    <div class="game-cover cover-mystery"><span class="cover-symbol">?</span><span class="cover-small">MYSTERY</span><span class="cover-number">!</span></div>
+                    <div class="game-details"><div><h4>Kim Katil?</h4><p>Gizemi birlikte çöz.</p></div><span class="soon">YAKINDA</span></div>
+                </article>
+
             </div>
+        </div>
+    </section>
 
-            <div class="info-card">
-                <h3>POPÜLER KONULAR</h3>
-                <a href="#">Karakter oluşturma rehberi</a>
-                <a href="#">Roleplay kuralları</a>
-                <a href="#">Topluluk etkinlikleri</a>
+    <section class="leaderboard section-wrap" id="leaderboard">
+        <div class="section-heading">
+            <div><span class="eyebrow">THE TOP PLAYERS</span><h2>Zirveye kim çıkacak<span class="purple-dot">?</span></h2><p>En başarılı oyuncular burada yer alacak.</p></div>
+            <span class="heading-decoration">03 / 03</span>
+        </div>
+
+        <div class="leaderboard-box">
+            <div class="leaderboard-head"><span>OYUNCU</span><span>BAŞARI</span><span>PUAN</span></div>
+            <div class="leaderboard-empty">
+                <div class="trophy-icon">🏆</div>
+                <h3>Taht henüz boş.</h3>
+                <p>İlk başarılarını kazan ve Armoo'nun zirvesine yerleş.</p>
             </div>
+        </div>
+    </section>
 
-        </aside>
+    <section class="about section-wrap" id="about">
+        <div class="about-box">
+            <div><span class="eyebrow">WELCOME TO ARMOO</span><h2>Birlikte oyna.<br><em>Birlikte yüksel.</em></h2><p>Armoo, oyuncuların bir araya geldiği, rekabet ettiği ve birlikte eğlendiği bir topluluk platformudur.</p></div>
+            <div class="about-mark">A<span>.</span></div>
+        </div>
+    </section>
 
-    </main>
+</main>
 
-    <!-- ALT BİLGİ -->
-    <footer>
-        <div class="logo">AR<span>MOO</span></div>
-        <p>© 2026 Armoo Community. Tüm hakları saklıdır.</p>
-        <p>Bir topluluk, binlerce hikâye.</p>
-    </footer>
+<footer class="footer">
+    <div class="footer-top">
+        <a href="index.html" class="logo">ARM<span>OO</span><i>.</i></a>
+        <p>Oyna. Yarış. Birlikte eğlen.</p>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 ARMOO. Tüm hakları saklıdır.</span>
+        <p>Armoo bir topluluk ve eğlence platformudur. AC yalnızca platform içinde kullanılan sanal puanlardır; satın alınamaz, nakde çevrilemez, devredilemez ve platform dışında parasal değeri yoktur. Oyunlar gerçek para yatırma, nakit ödül veya para çekme içermez. Kullanıcılar yürürlükteki yasalara ve topluluk kurallarına uymakla yükümlüdür.</p>
+    </div>
+</footer>
 
-    <!-- GİRİŞ VE KAYIT PENCERELERİ -->
-    <div class="modal-overlay" id="loginModal">
+<div class="modal-overlay" id="loginModal" hidden>
+    <div class="auth-modal">
+        <button class="modal-close" id="closeLogin">×</button>
 
-        <div class="login-modal modal-view" id="loginView">
-            <button class="close-modal" id="closeLogin">×</button>
-
-            <h2>Tekrar hoş geldin!</h2>
+        <div id="loginView">
+            <span class="eyebrow">WELCOME BACK</span>
+            <h2>Tekrar hoş geldin.</h2>
             <p>Armoo hesabına giriş yap.</p>
-
             <form id="loginForm">
-                <label>Kullanıcı Adı / E-posta</label>
-                <input type="text" placeholder="E-posta adresini gir" required>
-
-                <label>Şifre</label>
-                <input type="password" placeholder="Şifreni gir" required>
-
-                <button type="submit">Giriş Yap</button>
+                <label for="loginEmail">E-posta adresi</label>
+                <input type="email" id="loginEmail" placeholder="ornek@mail.com" required>
+                <label for="loginPassword">Şifre</label>
+                <input type="password" id="loginPassword" placeholder="Şifren" required>
+                <button type="submit" class="btn-primary auth-submit">Giriş Yap</button>
             </form>
-
-            <span>Henüz hesabın yok mu?
-                <a href="#" id="showRegister">Kayıt Ol</a>
-            </span>
+            <div class="auth-switch">Hesabın yok mu? <button id="showRegister">Kayıt ol</button></div>
         </div>
 
-        <div class="login-modal modal-view" id="registerView" hidden>
-            <button class="close-modal" id="closeRegister">×</button>
-
-            <h2>Armoo'ya Katıl!</h2>
-            <p>Kendi hikâyeni oluşturmaya başla.</p>
-
+        <div id="registerView" hidden>
+            <span class="eyebrow">JOIN ARMOO</span>
+            <h2>Aramıza katıl.</h2>
+            <p>Hesabını oluştur ve topluluğa katıl.</p>
             <form id="registerForm">
-                <label>Kullanıcı Adı</label>
-                <input type="text" placeholder="Kullanıcı adını belirle" required>
-
-                <label>E-posta</label>
-                <input type="email" placeholder="E-posta adresin" required>
-
-                <label>Şifre</label>
-                <input type="password" placeholder="Şifreni belirle" required>
-
-                <label>Şifre Tekrarı</label>
-                <input type="password" placeholder="Şifreni tekrar gir" required>
-
-                <button type="submit">Hesap Oluştur</button>
+                <label for="registerUsername">Kullanıcı adı</label>
+                <input type="text" id="registerUsername" placeholder="Kullanıcı adın" minlength="3" required>
+                <label for="registerEmail">E-posta adresi</label>
+                <input type="email" id="registerEmail" placeholder="ornek@mail.com" required>
+                <label for="registerPassword">Şifre</label>
+                <input type="password" id="registerPassword" placeholder="En az 6 karakter" minlength="6" required>
+                <label for="registerPasswordRepeat">Şifre tekrar</label>
+                <input type="password" id="registerPasswordRepeat" placeholder="Şifreni tekrar yaz" minlength="6" required>
+                <button type="submit" class="btn-primary auth-submit">Hesap Oluştur</button>
             </form>
-
-            <span>Zaten hesabın var mı?
-                <a href="#" id="showLogin">Giriş Yap</a>
-            </span>
+            <div class="auth-switch">Zaten hesabın var mı? <button id="showLogin">Giriş yap</button></div>
         </div>
-
     </div>
+</div>
 
-    <!-- YENİ KONU PENCERESİ -->
-    <div class="modal-overlay" id="topicModal">
-
-        <div class="login-modal">
-            <button class="close-modal" id="closeTopic">×</button>
-
-            <h2>Yeni Konu Oluştur</h2>
-            <p>Toplulukla hikâyeni paylaş.</p>
-
-            <form id="topicForm">
-
-                <label>Konu Başlığı</label>
-                <input type="text" id="topicTitle"
-                    placeholder="Konu başlığını yaz..."
-                    maxlength="100" required>
-
-                <label>Kategori</label>
-                <select id="topicCategory" required>
-                    <option value="">Kategori seç</option>
-                </select>
-
-                <label>Konu İçeriği</label>
-                <textarea id="topicContent"
-                    placeholder="Konunu burada anlat..."
-                    rows="6" required></textarea>
-
-                <button type="submit">Konuyu Paylaş</button>
-
-            </form>
+<div class="chat-widget">
+    <button id="chatToggle" class="chat-toggle" aria-label="Sohbeti aç">✉</button>
+    <div id="chatWindow" class="chat-window" hidden>
+        <div class="chat-header">
+            <div><strong>Armoo Topluluk Sohbeti</strong><small><span></span> Canlı sohbet</small></div>
+            <button id="chatClose">×</button>
         </div>
-
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" maxlength="500" placeholder="Mesajını yaz..." autocomplete="off">
+            <button id="chatSend" type="submit">➤</button>
+        </form>
+        <div id="chatStatus" class="chat-status"></div>
     </div>
+</div>
 
-    <!-- CANLI SOHBET -->
-    <div class="chat-widget">
-
-        <button type="button" id="chatToggle" class="chat-toggle"
-            aria-label="Canlı sohbeti aç">
-            <svg viewBox="0 0 24 24" fill="none">
-                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
-                8.4 8.4 0 0 1-4-.99L3 21l1.99-5.5
-                A8.4 8.4 0 0 1 4 11.5
-                8.5 8.5 0 1 1 21 11.5Z"
-                stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Canlı Sohbet</span>
-        </button>
-
-        <div class="chat-window" id="chatWindow" hidden>
-
-            <div class="chat-header">
-                <div>
-                    <strong>Armoo Sohbet</strong>
-                    <small><span class="online-dot"></span> Topluluk sohbeti</small>
-                </div>
-
-                <button type="button" id="chatClose"
-                    class="chat-close" aria-label="Sohbeti kapat">×</button>
-            </div>
-
-            <div class="chat-messages" id="chatMessages">
-                <p class="chat-loading">Mesajlar yükleniyor...</p>
-            </div>
-
-            <div class="chat-footer">
-                <form id="chatForm">
-                    <input
-                        type="text"
-                        id="chatInput"
-                        placeholder="Bir mesaj yaz..."
-                        maxlength="500"
-                        autocomplete="off"
-                    >
-                    <button type="submit" id="chatSend"
-                        aria-label="Mesaj gönder">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M22 2 11 13"
-                                stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round"/>
-                            <path d="m22 2-7 20-4-9-9-4 20-7Z"
-                                stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </form>
-
-                <p id="chatStatus">Sohbete katılmak için giriş yap.</p>
-            </div>
-
-        </div>
-
-    </div>
-
-    <script type="module" src="script.js"></script>
-
+<script type="module" src="script.js"></script>
 </body>
 </html>

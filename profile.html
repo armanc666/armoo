@@ -4,89 +4,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kullanıcı Profili | ARMOO</title>
+    <meta name="theme-color" content="#090b12">
+    <title>Profil | ARМOO</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .profile-container {
-            max-width: 1050px;
-            margin: 50px auto;
-            padding: 0 20px;
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(119, 85, 255, .13), transparent 48%),
+                #090b12;
+            color: #f4f4fb;
         }
 
-        .profile-card {
-            background: #171717;
-            border: 1px solid #292929;
-            border-radius: 14px;
-            padding: 35px;
+        .profile-page {
+            width: min(1120px, calc(100% - 36px));
+            margin: 38px auto 80px;
+        }
+
+        .profile-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .profile-back {
+            color: #aaa8bd;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .profile-back:hover {
+            color: #b9a5ff;
+        }
+
+        .profile-hero {
+            position: relative;
             display: flex;
             align-items: center;
-            gap: 25px;
-            margin-bottom: 25px;
+            gap: 28px;
+            padding: 34px;
+            margin-bottom: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 22px;
+            background: linear-gradient(130deg, #1b1b2d, #11131e 65%, #1c1630);
+            box-shadow: 0 18px 55px rgba(0,0,0,.2);
         }
 
-        .profile-avatar {
-            width: 110px;
-            height: 110px;
+        .profile-hero::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: -190px;
+            right: -70px;
             border-radius: 50%;
-            background: #e63946;
-            color: white;
+            background: rgba(139,92,246,.17);
+            filter: blur(15px);
+            pointer-events: none;
+        }
+
+        .avatar-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 38px;
-            font-weight: bold;
-            flex-shrink: 0;
+            border: 4px solid rgba(255,255,255,.13);
+            border-radius: 50%;
             object-fit: cover;
-            border: 3px solid #333;
-        }
-
-        .profile-info h1 {
+            background: linear-gradient(135deg, #7654ed, #22a9c2);
             color: white;
-            font-size: 28px;
-            margin-bottom: 8px;
+            font-size: 42px;
+            font-weight: 800;
+            box-shadow: 0 8px 30px rgba(116,84,237,.25);
         }
 
-        .profile-info p {
-            color: #888;
-            font-size: 14px;
+        .avatar-status {
+            position: absolute;
+            right: 7px;
+            bottom: 7px;
+            width: 17px;
+            height: 17px;
+            border: 3px solid #1b1b2d;
+            border-radius: 50%;
+            background: #37d68b;
         }
 
-        .profile-stats {
+        .profile-main-info {
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .profile-name-line {
             display: flex;
-            gap: 30px;
+            align-items: center;
             flex-wrap: wrap;
-            margin-top: 20px;
+            gap: 12px;
+            margin-bottom: 9px;
         }
 
-        .profile-stat {
-            color: #aaa;
-            font-size: 14px;
-        }
-
-        .profile-stat strong {
-            display: block;
+        .profile-name {
+            margin: 0;
             color: white;
-            font-size: 22px;
-            margin-bottom: 4px;
+            font-size: clamp(26px, 4vw, 36px);
+            font-weight: 850;
+            overflow-wrap: anywhere;
         }
 
-        .avatar-upload {
-            margin-top: 15px;
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border: 1px solid rgba(167,139,250,.3);
+            border-radius: 30px;
+            background: rgba(139,92,246,.16);
+            color: #c4b5fd;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .5px;
         }
 
-        .avatar-upload label {
-            display: inline-block;
-            background: #e63946;
-            color: white;
-            padding: 9px 15px;
-            border-radius: 7px;
-            cursor: pointer;
+        .profile-joined {
+            margin: 0;
+            color: #999bb1;
             font-size: 13px;
         }
 
+        .avatar-upload {
+            margin-top: 19px;
+        }
+
+        .avatar-upload label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7654ed, #5940bd);
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 750;
+            transition: .2s;
+        }
+
         .avatar-upload label:hover {
-            background: #c92e3a;
+            filter: brightness(1.15);
+            transform: translateY(-1px);
         }
 
         #avatarInput {
@@ -94,88 +170,182 @@
         }
 
         #avatarMessage {
-            color: #aaa;
-            font-size: 13px;
-            margin-top: 10px;
-        }
-
-        .profile-section {
-            background: #171717;
-            border: 1px solid #292929;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 25px;
-        }
-
-        .profile-section h2 {
-            color: white;
-            font-size: 20px;
-            margin-bottom: 20px;
-        }
-
-        .profile-topic {
-            display: block;
-            padding: 18px 0;
-            border-bottom: 1px solid #292929;
-            color: white;
-            text-decoration: none;
-        }
-
-        .profile-topic:last-child {
-            border-bottom: none;
-        }
-
-        .profile-topic:hover h3 {
-            color: #e63946;
-        }
-
-        .profile-topic h3 {
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
-
-        .profile-topic p {
-            color: #888;
-            font-size: 13px;
-        }
-
-        .profile-comment {
-            padding: 17px 0;
-            border-bottom: 1px solid #292929;
-        }
-
-        .profile-comment:last-child {
-            border-bottom: none;
-        }
-
-        .profile-comment p {
-            color: #ccc;
-            line-height: 1.7;
-            margin-bottom: 8px;
-            white-space: pre-wrap;
+            margin: 9px 0 0;
+            color: #aaa8bd;
+            font-size: 12px;
             overflow-wrap: anywhere;
         }
 
-        .profile-comment a {
-            color: #e63946;
+        .profile-section-title {
+            margin: 30px 0 15px;
+            color: #f4f2ff;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .stat-card {
+            min-height: 125px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 17px;
+            background: linear-gradient(145deg, #191b29, #11131c);
+        }
+
+        .stat-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            margin-bottom: 13px;
+            border-radius: 11px;
+            background: rgba(139,92,246,.15);
+            font-size: 17px;
+        }
+
+        .stat-value {
+            display: block;
+            color: #fff;
+            font-size: 23px;
+            font-weight: 850;
+        }
+
+        .stat-label {
+            display: block;
+            margin-top: 5px;
+            color: #9294aa;
+            font-size: 12px;
+        }
+
+        .balance-card {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(167,139,250,.2);
+            border-radius: 18px;
+            background: linear-gradient(110deg, #211b3c, #171526 65%, #17202c);
+        }
+
+        .balance-label {
+            color: #b9a8f7;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .balance-value {
+            margin: 8px 0 5px;
+            color: #fff;
+            font-size: 34px;
+            font-weight: 900;
+        }
+
+        .balance-note {
+            color: #9995b1;
+            font-size: 12px;
+        }
+
+        .balance-icon {
+            font-size: 48px;
+            opacity: .85;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .content-card {
+            min-height: 190px;
+            padding: 23px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 17px;
+            background: linear-gradient(145deg, #191b29, #11131c);
+        }
+
+        .content-card h3 {
+            margin: 0 0 17px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 105px;
+            color: #85879d;
+            text-align: center;
             font-size: 13px;
-            text-decoration: none;
+            line-height: 1.7;
         }
 
-        .profile-empty {
-            color: #888;
-            font-size: 14px;
+        .empty-icon {
+            margin-bottom: 9px;
+            font-size: 27px;
         }
 
-        @media (max-width: 600px) {
-            .profile-card {
-                padding: 22px;
-                align-items: flex-start;
-                flex-direction: column;
+        .profile-loading,
+        .profile-error {
+            padding: 55px 20px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 18px;
+            background: #151722;
+            color: #aaaac0;
+            text-align: center;
+        }
+
+        .profile-error {
+            color: #ff929d;
+        }
+
+        @media (max-width: 700px) {
+            .profile-page {
+                width: calc(100% - 24px);
+                margin-top: 24px;
             }
 
-            .profile-info h1 {
-                font-size: 23px;
+            .profile-hero {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 24px;
+                gap: 18px;
+            }
+
+            .avatar {
+                width: 98px;
+                height: 98px;
+                font-size: 35px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .balance-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -190,12 +360,16 @@
         </nav>
     </header>
 
-    <main class="profile-container">
+    <main class="profile-page">
 
-        <a href="index.html" class="back-link">← Foruma geri dön</a>
+        <div class="profile-top">
+            <a href="index.html" class="profile-back">← Ana sayfaya dön</a>
+        </div>
 
         <div id="profileContent">
-            <p style="color:#aaa;">Profil yükleniyor...</p>
+            <div class="profile-loading">
+                Profil bilgileri yükleniyor...
+            </div>
         </div>
 
     </main>
