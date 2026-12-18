@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b12">
+    <title>ARMOO — İstek / Öneri / Soru</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ticket-page{width:min(1100px,92%);margin:55px auto 90px}
+        .ticket-hero{padding:34px;border:1px solid rgba(146,113,255,.2);border-radius:22px;background:linear-gradient(135deg,rgba(106,75,210,.16),rgba(17,21,34,.95));margin-bottom:25px}
+        .ticket-hero h1{font-size:clamp(27px,4vw,42px);margin:10px 0}
+        .ticket-hero h1 span{color:#a995ff}
+        .ticket-hero p{color:#a3a8ba;font-size:13px;line-height:1.8;max-width:680px}
+        .ticket-warning{margin-top:18px;padding:12px 14px;border:1px solid rgba(240,183,87,.2);border-radius:10px;background:rgba(240,183,87,.06);color:#e8c98e;font-size:11px;line-height:1.7}
+        .ticket-layout{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.4fr);gap:20px;align-items:start}
+        .ticket-panel{padding:22px;border:1px solid rgba(255,255,255,.08);border-radius:17px;background:linear-gradient(145deg,#151927,#10131e)}
+        .ticket-panel h2{font-size:17px;margin-bottom:7px}
+        .ticket-subtitle{font-size:11px;color:#9298aa;line-height:1.6;margin-bottom:18px}
+        .ticket-form label{display:block;margin:14px 0 7px;color:#c5c8d5;font-size:11px;font-weight:700}
+        .ticket-form input,.ticket-form textarea,.reply-form textarea{width:100%;padding:12px 13px;border:1px solid rgba(255,255,255,.1);border-radius:9px;outline:none;background:#0c101a;color:#f4f5fb;font:inherit;font-size:12px}
+        .ticket-form textarea,.reply-form textarea{min-height:125px;resize:vertical;line-height:1.7}
+        .ticket-form input:focus,.ticket-form textarea:focus,.reply-form textarea:focus{border-color:#9271ff}
+        .ticket-submit,.reply-submit,.close-ticket-button{border:0;border-radius:9px;padding:12px 16px;background:linear-gradient(135deg,#9271ff,#6946ed);color:white;font-size:11px;font-weight:800;cursor:pointer;transition:.2s}
+        .ticket-submit{width:100%;margin-top:15px}
+        .ticket-submit:disabled,.reply-submit:disabled,.close-ticket-button:disabled{opacity:.5;cursor:not-allowed}
+        .ticket-submit:hover,.reply-submit:hover{filter:brightness(1.12);transform:translateY(-1px)}
+        .ticket-login-note{padding:13px;border:1px solid rgba(146,113,255,.2);border-radius:10px;background:rgba(146,113,255,.07);color:#c8bcf3;font-size:11px;line-height:1.7}
+        .ticket-login-note a{color:#c5b5ff;font-weight:800}
+        .ticket-list-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 12px}
+        .ticket-list-header h2{font-size:17px}
+        .ticket-count{font-size:10px;color:#a995ff}
+        .ticket-card{width:100%;display:block;text-align:left;padding:15px;margin-bottom:9px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:#111622;color:#f4f5fb;cursor:pointer;transition:.2s}
+        .ticket-card:hover,.ticket-card.selected{border-color:rgba(146,113,255,.55);background:#171a2a}
+        .ticket-card-top,.ticket-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+        .ticket-number{color:#a995ff;font-size:10px;font-weight:900}
+        .ticket-status{padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800;white-space:nowrap}
+        .status-waiting{color:#f1ca7c;background:rgba(241,202,124,.1);border:1px solid rgba(241,202,124,.2)}
+        .status-answered{color:#8ce4b2;background:rgba(75,205,133,.1);border:1px solid rgba(75,205,133,.2)}
+        .status-resolved{color:#aeb4c4;background:rgba(174,180,196,.1);border:1px solid rgba(174,180,196,.18)}
+        .ticket-card h3{font-size:13px;margin:11px 0 8px;overflow-wrap:anywhere}
+        .ticket-card-bottom{color:#9298aa;font-size:10px}
+        .ticket-author{display:flex;align-items:center;gap:7px;min-width:0}
+        .ticket-avatar{width:25px;height:25px;border-radius:50%;object-fit:cover;background:#25283a}
+        .ticket-empty{padding:25px 12px;text-align:center;color:#9298aa;font-size:11px;line-height:1.7}
+        .ticket-detail{min-height:300px}
+        .ticket-detail-placeholder{min-height:260px;display:grid;place-items:center;text-align:center;color:#858b9d;font-size:12px;line-height:1.8}
+        .ticket-detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.07)}
+        .ticket-detail-top h2{font-size:19px;overflow-wrap:anywhere}
+        .ticket-detail-meta{margin-top:8px;color:#9298aa;font-size:10px}
+        .ticket-message{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+        .ticket-message-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+        .ticket-message-head img{width:31px;height:31px;border-radius:50%;object-fit:cover;background:#25283a}
+        .ticket-message-name{font-size:11px;font-weight:800}
+        .ticket-message-time{display:block;margin-top:3px;color:#858b9d;font-size:9px}
+        .ticket-message-body{padding-left:40px;color:#d5d7e2;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+        .ticket-original-label{color:#a995ff;font-size:9px;font-weight:900;letter-spacing:.7px;margin-bottom:7px}
+        .ticket-replies-heading{margin:20px 0 5px;font-size:12px}
+        .reply-form{margin-top:20px;padding-top:17px;border-top:1px solid rgba(255,255,255,.07)}
+        .reply-form label{display:block;margin-bottom:8px;font-size:11px;font-weight:700;color:#c5c8d5}
+        .reply-form textarea{min-height:95px}
+        .reply-form-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+        .reply-hint{color:#858b9d;font-size:9px;line-height:1.5}
+        .close-ticket-button{background:rgba(237,73,104,.13);border:1px solid rgba(237,73,104,.3);color:#ff9caf}
+        .closed-note{margin-top:18px;padding:12px;border-radius:9px;background:rgba(174,180,196,.07);color:#aeb4c4;font-size:11px;line-height:1.7}
+        .ticket-message-alert{margin:12px 0;color:#ff9caf;font-size:11px;line-height:1.6}
+        .ticket-message-success{margin:12px 0;color:#8ce4b2;font-size:11px;line-height:1.6}
+        .ticket-footer-note{margin-top:18px;color:#777e91;font-size:10px;line-height:1.7;text-align:center}
+        @media(max-width:800px){.ticket-layout{grid-template-columns:1fr}.ticket-hero{padding:23px}.ticket-panel{padding:17px}}
+    </style>
+</head>
+<body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<header class="navbar">
+    <a href="index.html" class="logo">ARM<span>OO</span><i>.</i></a>
+    <nav class="nav-links">
+        <a href="tickets.html" class="active">İstek / Öneri / Soru</a>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="index.html#games">Oyunlar</a>
+        <a href="index.html#community">Topluluk</a>
+        <a href="index.html#leaderboard">Sıralama</a>
+        <a href="announcements.html">Duyurular</a>
+    </nav>
+    <div class="nav-actions">
+        <a href="index.html" class="btn-login">Ana Sayfaya Dön</a>
+    </div>
+</header>
+
+<main class="ticket-page">
+    <section class="ticket-hero">
+        <span class="eyebrow">ARMOO SUPPORT CENTER</span>
+        <h1>İstek, öneri ve <span>soruların.</span></h1>
+        <p>Bir sorun mu yaşadın? Yeni bir oyun veya özellik mi istiyorsun? Buradan bize ulaşabilirsin. Açılan bütün talepler ve yanıtlar ARMOO topluluğu tarafından görülebilir.</p>
+        <div class="ticket-warning">⚠ Bu alan herkese açıktır. Şifreni, e-posta adresini, telefon numaranı veya özel bilgilerini ticket içerisine yazma.</div>
+    </section>
+
+    <div class="ticket-layout">
+        <aside>
+            <section class="ticket-panel">
+                <h2>Yeni ticket oluştur</h2>
+                <p class="ticket-subtitle">İsteğini veya sorunu açıkça anlat. Yetkililer en kısa sürede yanıtlamaya çalışacaktır.</p>
+                <div id="ticketCreateArea">
+                    <div class="ticket-login-note">Ticket oluşturmak için önce <a href="index.html">ARMOO hesabına giriş yapmalısın.</a></div>
+                </div>
+            </section>
+
+            <div class="ticket-list-header">
+                <h2>Aktif talepler</h2>
+                <span id="activeTicketCount" class="ticket-count">0 ticket</span>
+            </div>
+            <div id="activeTicketList"><p class="ticket-empty">Ticket'lar yükleniyor...</p></div>
+
+            <div class="ticket-list-header">
+                <h2>Çözülen talepler</h2>
+                <span id="resolvedTicketCount" class="ticket-count">0 ticket</span>
+            </div>
+            <div id="resolvedTicketList"><p class="ticket-empty">Yükleniyor...</p></div>
+        </aside>
+
+        <section class="ticket-panel ticket-detail" id="ticketDetail">
+            <div class="ticket-detail-placeholder">
+                <div>
+                    <div style="font-size:35px;margin-bottom:12px">✉</div>
+                    <strong>Bir ticket seç.</strong><br>
+                    Soldaki listeden bir talebe tıklayarak<br>tüm konuşmayı görüntüleyebilirsin.
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <p class="ticket-footer-note">ARMOO destek alanı · Ticket'lar çözüldükten sonra da silinmeden arşivde tutulur.</p>
+</main>
+
+<footer class="footer">
+    <div class="footer-top">
+        <a href="index.html" class="logo">ARM<span>OO</span><i>.</i></a>
+        <p>Oyna. Yarış. Birlikte eğlen.</p>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 ARMOO. Tüm hakları saklıdır.</span>
+        <p>AC yalnızca platform içinde kullanılan sanal puanlardır; satın alınamaz, nakde çevrilemez ve platform dışında parasal değeri yoktur.</p>
+    </div>
+</footer>
+
+<script type="module" src="tickets.js"></script>
+</body>
+</html>

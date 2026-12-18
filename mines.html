@@ -1,0 +1,1451 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e0b">
+<title>ARMOO — Mines</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+min-height:100vh;
+background:#080e0b;
+color:#f4f4f4;
+font-family:Arial,sans-serif;
+}
+
+header{
+height:70px;
+padding:0 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #25372d;
+background:#0c1510;
+}
+
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#36d88a}
+header a{color:#bbb;text-decoration:none;font-size:14px}
+
+main{
+max-width:1050px;
+margin:35px auto;
+padding:15px;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:22px;
+}
+
+h1{font-size:27px}
+
+.balance{
+background:#13291e;
+border:1px solid #286c49;
+padding:12px 18px;
+border-radius:10px;
+color:#53e69a;
+}
+
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1fr) 310px;
+gap:22px;
+align-items:start;
+}
+
+.game-panel{
+background:linear-gradient(145deg,#11271b,#0d1912);
+border:1px solid #294634;
+border-radius:18px;
+padding:22px;
+}
+
+.game-info{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.game-info span{
+font-size:13px;
+color:#a9c5b3;
+}
+
+.multiplier{
+font-size:27px;
+font-weight:900;
+color:#58e99c;
+}
+
+/* TAHTA VE TOPLU AÇMA BUTONLARI */
+
+.board-wrap{
+width:100%;
+max-width:640px;
+margin:auto;
+}
+
+.column-actions{
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:9px;
+margin-left:101px;
+margin-bottom:9px;
+}
+
+.board-row-layout{
+display:grid;
+grid-template-columns:92px minmax(0,520px);
+gap:9px;
+justify-content:center;
+}
+
+.row-actions{
+display:grid;
+grid-template-rows:repeat(5,minmax(0,1fr));
+gap:9px;
+}
+
+.line-action{
+min-width:0;
+min-height:0;
+padding:6px 3px;
+border-radius:9px;
+border:1px solid #397b54;
+background:linear-gradient(145deg,#1a3b28,#11291b);
+color:#8ef0b5;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+gap:4px;
+font-size:10px;
+line-height:1.25;
+text-align:center;
+overflow-wrap:anywhere;
+}
+
+.line-action .arrow{
+font-size:20px;
+font-weight:900;
+line-height:1;
+color:#53e69a;
+}
+
+.line-action:hover:not(:disabled){
+background:linear-gradient(145deg,#285c3c,#1b4029);
+border-color:#5be99a;
+}
+
+.line-action:disabled{
+opacity:.35;
+cursor:not-allowed;
+transform:none;
+}
+
+/* CÜCE VE TAHTA ALANI */
+
+.board-stage{
+position:relative;
+width:100%;
+padding-top:59px;
+}
+
+.board{
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:9px;
+width:100%;
+position:relative;
+z-index:2;
+}
+
+.cell{
+aspect-ratio:1;
+border-radius:11px;
+border:1px solid #315b42;
+background:linear-gradient(145deg,#1d5033,#143b27);
+color:#c5f6d5;
+font-size:clamp(20px,4vw,30px);
+font-weight:bold;
+cursor:pointer;
+padding:0;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:transform .15s,background .2s,border .2s;
+}
+
+.cell:hover:not(:disabled){
+transform:translateY(-3px);
+background:linear-gradient(145deg,#287448,#1b5935);
+border-color:#5be99a;
+}
+
+.cell:disabled{cursor:default;opacity:1}
+
+.cell.safe{
+background:linear-gradient(145deg,#1c7545,#145332);
+border-color:#43d98b;
+color:#8dffba;
+animation:reveal .25s ease-out;
+}
+
+.cell.mine{
+background:linear-gradient(145deg,#8c3036,#531e25);
+border-color:#e85c65;
+color:white;
+animation:reveal .25s ease-out;
+}
+
+.cell.bomb{
+background:#4b2025;
+border-color:#a83d42;
+}
+
+.cell.dimmed{opacity:.55}
+
+/* CÜCE */
+
+.dwarf{
+position:absolute;
+z-index:3;
+top:0;
+left:50%;
+width:112px;
+height:67px;
+transform:translateX(-50%);
+pointer-events:none;
+transition:filter .3s;
+}
+
+/* ŞAPKASI */
+
+.dwarf-hat{
+position:absolute;
+z-index:2;
+width:42px;
+height:19px;
+left:35px;
+top:0;
+background:linear-gradient(145deg,#d84c39,#9e241f);
+border-radius:25px 25px 5px 5px;
+transform:rotate(-5deg);
+border:2px solid #7c281e;
+}
+
+.dwarf-hat:after{
+content:"";
+position:absolute;
+width:49px;
+height:7px;
+background:#e6c47c;
+border-radius:50%;
+bottom:-5px;
+left:-5px;
+border:1px solid #a98548;
+}
+
+/* YÜZ */
+
+.dwarf-head{
+position:absolute;
+width:51px;
+height:48px;
+top:13px;
+left:30px;
+background:linear-gradient(145deg,#ffd69a,#e9a75f);
+border:2px solid #a96d39;
+border-radius:46% 46% 44% 44%;
+box-shadow:inset -5px -4px 0 #d99553;
+transition:background .25s;
+}
+
+.dwarf-ear{
+position:absolute;
+width:10px;
+height:14px;
+top:31px;
+background:#e9a75f;
+border:2px solid #a96d39;
+border-radius:50%;
+}
+
+.dwarf-ear.left{left:25px}
+.dwarf-ear.right{right:25px}
+
+.dwarf-eyes{
+position:absolute;
+top:24px;
+left:0;
+width:100%;
+display:flex;
+justify-content:center;
+gap:14px;
+}
+
+.dwarf-eye{
+width:6px;
+height:7px;
+background:#34251b;
+border-radius:50%;
+position:relative;
+}
+
+.dwarf-mouth{
+position:absolute;
+left:50%;
+top:34px;
+transform:translateX(-50%);
+width:29px;
+height:10px;
+border-radius:3px 3px 13px 13px;
+background:repeating-linear-gradient(
+90deg,
+#fff 0px,
+#fff 1px,
+#c8d8c9 1.4px,
+#fff 1.8px
+);
+border:1px solid #633a27;
+overflow:hidden;
+transition:all .2s;
+}
+
+.dwarf-beard{
+position:absolute;
+z-index:-1;
+left:5px;
+bottom:-12px;
+width:37px;
+height:20px;
+background:linear-gradient(145deg,#b96b2d,#78401f);
+clip-path:polygon(0 0,100% 0,80% 75%,50% 100%,20% 75%);
+}
+
+/* KOLLAR VE ELLER */
+
+.dwarf-arm{
+position:absolute;
+z-index:1;
+top:48px;
+width:34px;
+height:9px;
+border-radius:10px;
+background:#e8a65e;
+border:2px solid #a96d39;
+transform-origin:center;
+transition:transform .3s,top .3s;
+}
+
+.dwarf-arm.left{
+left:5px;
+transform:rotate(25deg);
+}
+
+.dwarf-arm.right{
+right:5px;
+transform:rotate(-25deg);
+}
+
+.dwarf-hand{
+position:absolute;
+z-index:4;
+width:15px;
+height:13px;
+top:48px;
+border-radius:50%;
+background:#ffd29a;
+border:2px solid #a96d39;
+transition:all .3s;
+}
+
+.dwarf-hand.left{left:2px}
+.dwarf-hand.right{right:2px}
+
+/* TER DAMLALARI */
+
+.dwarf-sweat{
+position:absolute;
+z-index:5;
+width:7px;
+height:12px;
+background:#66dfff;
+border-radius:70% 20% 70% 70%;
+transform:rotate(25deg);
+opacity:0;
+}
+
+.dwarf-sweat.one{
+right:17px;
+top:24px;
+}
+
+.dwarf-sweat.two{
+left:17px;
+top:31px;
+}
+
+.dwarf-sweat.three{
+right:28px;
+top:10px;
+}
+
+/* KÜFÜR BALONU */
+
+.dwarf-bubble{
+position:absolute;
+z-index:8;
+left:75px;
+top:-12px;
+background:#fff4dc;
+color:#a32929;
+font-size:13px;
+font-weight:900;
+padding:7px 10px;
+border-radius:12px;
+border:2px solid #b76a4b;
+white-space:nowrap;
+opacity:0;
+transform:scale(.5) rotate(-8deg);
+transition:all .2s;
+box-shadow:0 3px 8px #0008;
+}
+
+.dwarf-bubble:after{
+content:"";
+position:absolute;
+left:7px;
+bottom:-7px;
+width:11px;
+height:11px;
+background:#fff4dc;
+border-left:2px solid #b76a4b;
+border-bottom:2px solid #b76a4b;
+transform:rotate(-45deg);
+}
+
+/* BAŞLANGIÇ HALİ */
+
+.dwarf.happy .dwarf-eye{
+height:4px;
+width:9px;
+background:transparent;
+border-top:2px solid #34251b;
+border-radius:50%;
+}
+
+.dwarf.happy .dwarf-mouth{
+height:12px;
+width:32px;
+top:33px;
+border-radius:3px 3px 14px 14px;
+}
+
+/* GÜVENLİ KARE AÇILDIĞINDA */
+
+.dwarf.nervous .dwarf-eye{
+height:8px;
+width:6px;
+background:#34251b;
+border-radius:50%;
+}
+
+.dwarf.nervous .dwarf-mouth{
+height:6px;
+width:14px;
+top:37px;
+border-radius:50%;
+background:#713b2c;
+}
+
+.dwarf.nervous .dwarf-arm.left{
+transform:rotate(12deg);
+}
+
+.dwarf.nervous .dwarf-arm.right{
+top:18px;
+right:0;
+transform:rotate(-105deg);
+}
+
+.dwarf.nervous .dwarf-hand.right{
+top:12px;
+right:7px;
+transform:rotate(-30deg);
+}
+
+.dwarf.nervous .dwarf-sweat{
+opacity:1;
+animation:sweat 1s ease-in-out infinite;
+}
+
+.dwarf.nervous .dwarf-sweat.two{
+animation-delay:.3s;
+}
+
+.dwarf.nervous .dwarf-sweat.three{
+animation-delay:.6s;
+}
+
+/* MAYINA BASILINCA */
+
+.dwarf.angry .dwarf-head{
+background:linear-gradient(145deg,#ff6565,#d51f2c);
+border-color:#9c121c;
+box-shadow:inset -5px -4px 0 #bd1c29;
+}
+
+.dwarf.angry .dwarf-ear{
+background:#e63b43;
+border-color:#9c121c;
+}
+
+.dwarf.angry .dwarf-eye{
+height:4px;
+width:11px;
+background:#321414;
+border-radius:0;
+transform:rotate(-15deg);
+}
+
+.dwarf.angry .dwarf-eye:last-child{
+transform:rotate(15deg);
+}
+
+.dwarf.angry .dwarf-mouth{
+width:24px;
+height:13px;
+top:34px;
+border-radius:3px;
+background:#541016;
+border-color:#541016;
+}
+
+.dwarf.angry .dwarf-arm.left{
+transform:rotate(12deg);
+}
+
+.dwarf.angry .dwarf-arm.right{
+transform:rotate(-12deg);
+}
+
+.dwarf.angry .dwarf-sweat{
+opacity:0;
+}
+
+.dwarf.angry .dwarf-bubble{
+opacity:1;
+transform:scale(1) rotate(-8deg);
+animation:angryBubble .3s ease-out;
+}
+
+.dwarf.angry{
+animation:angryShake .25s ease-in-out 3;
+}
+
+/* ANİMASYONLAR */
+
+@keyframes sweat{
+0%,100%{transform:translateY(0) rotate(25deg)}
+50%{transform:translateY(5px) rotate(25deg)}
+}
+
+@keyframes angryShake{
+0%,100%{margin-left:0}
+25%{margin-left:-4px}
+75%{margin-left:4px}
+}
+
+@keyframes angryBubble{
+0%{transform:scale(.3) rotate(-15deg)}
+100%{transform:scale(1) rotate(-8deg)}
+}
+
+.side-panel{
+background:#111b15;
+border:1px solid #263c2e;
+border-radius:15px;
+padding:20px;
+}
+
+.side-panel h2{
+font-size:17px;
+margin-bottom:18px;
+}
+
+.field{margin-bottom:17px}
+
+.field label{
+display:block;
+color:#a9b9ad;
+font-size:13px;
+margin-bottom:9px;
+}
+
+input,select{
+width:100%;
+padding:13px;
+border-radius:9px;
+background:#080e0b;
+border:1px solid #355441;
+color:white;
+font-size:16px;
+outline:none;
+}
+
+input:focus,select:focus{
+border-color:#36d88a;
+box-shadow:0 0 0 2px #36d88a22;
+}
+
+.quick-bets{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:8px;
+margin-top:10px;
+}
+
+.quick-bet{
+padding:10px 6px;
+font-size:12px;
+background:#1b3024;
+color:#8ef0b5;
+border:1px solid #326447;
+border-radius:8px;
+}
+
+.quick-bet:hover{
+background:#254b35;
+border-color:#43d889;
+}
+
+button{
+border:0;
+border-radius:9px;
+padding:13px 16px;
+background:#27bd76;
+color:#071b11;
+font-weight:bold;
+cursor:pointer;
+font-size:14px;
+transition:transform .18s,filter .18s;
+}
+
+button:hover:not(:disabled){
+filter:brightness(1.12);
+transform:translateY(-2px);
+}
+
+button:disabled{
+opacity:.4;
+cursor:not-allowed;
+transform:none;
+}
+
+.primary{
+width:100%;
+margin-top:5px;
+}
+
+.cashout{
+width:100%;
+margin-top:10px;
+background:#d7a63b;
+color:#1b1608;
+}
+
+.new-game{
+width:100%;
+margin-top:10px;
+background:#26392d;
+color:white;
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin:18px 0;
+}
+
+.stat{
+background:#0b140e;
+border:1px solid #253c2d;
+padding:12px;
+border-radius:10px;
+}
+
+.stat span{
+display:block;
+font-size:11px;
+color:#82968a;
+margin-bottom:6px;
+}
+
+.stat strong{
+font-size:16px;
+color:#e8f6ed;
+}
+
+#message{
+min-height:43px;
+margin-top:18px;
+padding:12px;
+border-radius:9px;
+background:#0c1710;
+border:1px solid #263c2e;
+color:#b8e9ca;
+font-size:13px;
+line-height:1.6;
+text-align:center;
+}
+
+.info{
+color:#82968a;
+font-size:12px;
+text-align:center;
+line-height:1.7;
+margin-top:20px;
+}
+
+.hidden{display:none!important}
+
+@keyframes reveal{
+from{opacity:.4;transform:scale(.82)}
+to{opacity:1;transform:scale(1)}
+}
+
+@media(max-width:800px){
+.layout{grid-template-columns:1fr}
+.side-panel{order:2}
+.game-panel{order:1}
+}
+
+@media(max-width:500px){
+main{margin:18px auto;padding:10px}
+.game-panel{padding:13px}
+.side-panel{padding:16px}
+.board{gap:6px}
+.cell{border-radius:8px}
+h1{font-size:22px}
+
+.column-actions{
+margin-left:82px;
+gap:6px;
+margin-bottom:6px;
+}
+
+.board-row-layout{
+grid-template-columns:76px minmax(0,1fr);
+gap:6px;
+}
+
+.row-actions{gap:6px}
+
+.line-action{
+font-size:9px;
+padding:4px 2px;
+border-radius:7px;
+}
+
+.line-action .arrow{font-size:17px}
+
+.board-stage{
+padding-top:56px;
+}
+
+.dwarf{
+transform:translateX(-50%) scale(.9);
+transform-origin:top center;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">ARM<span>OO</span></div>
+<a href="index.html">← Ana sayfaya dön</a>
+</header>
+
+<main>
+<div class="top">
+<h1>💣 Mines</h1>
+<div class="balance">AC BAKİYEN: <strong id="balance">...</strong></div>
+</div>
+
+<div class="layout">
+
+<section class="game-panel">
+
+<div class="game-info">
+<span id="gameStatus">OYUNA HAZIR</span>
+<div class="multiplier" id="multiplier">1.00x</div>
+</div>
+
+<div class="board-wrap">
+
+<!-- SÜTUN AÇMA BUTONLARI -->
+<div class="column-actions" id="columnActions">
+<button type="button" class="line-action" data-column="0" disabled>
+<span class="arrow">↓</span>
+<span>Tıkla 5'ini Aç</span>
+</button>
+<button type="button" class="line-action" data-column="1" disabled>
+<span class="arrow">↓</span>
+<span>Tıkla 5'ini Aç</span>
+</button>
+<button type="button" class="line-action" data-column="2" disabled>
+<span class="arrow">↓</span>
+<span>Tıkla 5'ini Aç</span>
+</button>
+<button type="button" class="line-action" data-column="3" disabled>
+<span class="arrow">↓</span>
+<span>Tıkla 5'ini Aç</span>
+</button>
+<button type="button" class="line-action" data-column="4" disabled>
+<span class="arrow">↓</span>
+<span>Tıkla 5'ini Aç</span>
+</button>
+</div>
+
+<div class="board-row-layout">
+
+<!-- SATIR AÇMA BUTONLARI -->
+<div class="row-actions" id="rowActions">
+<button type="button" class="line-action" data-row="0" disabled>
+<span class="arrow">→</span>
+<span>Tıkla 5'ini Aç</span>
+</button>
+<button type="button" class="line-action" data-row="1" disabled>
+<span class="arrow">→</span>
+<span>Tıkla 5'ini Aç</span>
+</button>
+<button type="button" class="line-action" data-row="2" disabled>
+<span class="arrow">→</span>
+<span>Tıkla 5'ini Aç</span>
+</button>
+<button type="button" class="line-action" data-row="3" disabled>
+<span class="arrow">→</span>
+<span>Tıkla 5'ini Aç</span>
+</button>
+<button type="button" class="line-action" data-row="4" disabled>
+<span class="arrow">→</span>
+<span>Tıkla 5'ini Aç</span>
+</button>
+</div>
+
+<!-- CÜCE VE 5X5 TAHTA -->
+<div class="board-stage">
+
+<div class="dwarf happy" id="dwarf">
+
+<div class="dwarf-hat"></div>
+
+<div class="dwarf-ear left"></div>
+<div class="dwarf-ear right"></div>
+
+<div class="dwarf-head">
+<div class="dwarf-eyes">
+<span class="dwarf-eye"></span>
+<span class="dwarf-eye"></span>
+</div>
+<div class="dwarf-mouth"></div>
+<div class="dwarf-beard"></div>
+</div>
+
+<div class="dwarf-arm left"></div>
+<div class="dwarf-arm right"></div>
+
+<div class="dwarf-hand left"></div>
+<div class="dwarf-hand right"></div>
+
+<div class="dwarf-sweat one"></div>
+<div class="dwarf-sweat two"></div>
+<div class="dwarf-sweat three"></div>
+
+<div class="dwarf-bubble">*** / *##* !</div>
+
+</div>
+
+<div class="board" id="board"></div>
+
+</div>
+
+</div>
+</div>
+
+<div class="stats">
+<div class="stat">
+<span>AÇILAN GÜVENLİ KARE</span>
+<strong id="safeCount">0</strong>
+</div>
+<div class="stat">
+<span>TAHMİNİ KAZANÇ</span>
+<strong id="potential">0 AC</strong>
+</div>
+</div>
+
+<div id="message">Bahsini belirle ve oyuna başla.</div>
+
+<div class="info">
+Güvenli kareleri açarak çarpanını yükselt.<br>
+Mayına basmadan önce kazancını tahsil et!
+</div>
+
+</section>
+
+<aside class="side-panel">
+
+<h2>Oyun Ayarları</h2>
+
+<div class="field">
+<label for="bet">Bahis miktarı (AC)</label>
+<input id="bet" type="text" inputmode="numeric" autocomplete="off" value="1.000">
+
+<div class="quick-bets">
+<button type="button" class="quick-bet" data-bet="1000">1.000 AC</button>
+<button type="button" class="quick-bet" data-bet="10000">10.000 AC</button>
+<button type="button" class="quick-bet" data-bet="100000">100.000 AC</button>
+<button type="button" class="quick-bet" data-bet="1000000">1.000.000 AC</button>
+</div>
+</div>
+
+<div class="field">
+<label for="mineCount">Mayın sayısı</label>
+<select id="mineCount">
+<option value="1">1 Mayın</option>
+<option value="2">2 Mayın</option>
+<option value="3">3 Mayın</option>
+<option value="4">4 Mayın</option>
+<option value="5">5 Mayın</option>
+<option value="6">6 Mayın</option>
+<option value="7">7 Mayın</option>
+<option value="8">8 Mayın</option>
+<option value="9">9 Mayın</option>
+<option value="10">10 Mayın</option>
+<option value="11">11 Mayın</option>
+<option value="12">12 Mayın</option>
+<option value="13">13 Mayın</option>
+<option value="14">14 Mayın</option>
+<option value="15">15 Mayın</option>
+<option value="16">16 Mayın</option>
+<option value="17">17 Mayın</option>
+<option value="18">18 Mayın</option>
+<option value="19">19 Mayın</option>
+<option value="20">20 Mayın</option>
+<option value="21">21 Mayın</option>
+<option value="22">22 Mayın</option>
+<option value="23">23 Mayın</option>
+<option value="24">24 Mayın</option>
+</select>
+</div>
+
+<button class="primary" id="startBtn">OYUNA BAŞLA</button>
+<button class="cashout" id="cashoutBtn" disabled>0 AC TAHSİL ET</button>
+<button class="new-game hidden" id="newGameBtn">YENİ OYUN</button>
+
+</aside>
+</div>
+</main>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const supabase=createClient(
+"https://rpogafblkrztzvnbrifs.supabase.co",
+"sb_publishable_qfIbW8qT7HPYp7zil63fWg_xFh5I3h9"
+);
+
+const $=id=>document.getElementById(id);
+
+let gameActive=false;
+let busy=false;
+let gameState=null;
+let revealedCells=[];
+let finishedMines=[];
+
+/* CÜCENİN DUYGU DURUMU */
+function setDwarf(state){
+const dwarf=$("dwarf");
+
+dwarf.classList.remove("happy","nervous","angry");
+dwarf.classList.add(state);
+}
+
+const format=value=>Number(value||0).toLocaleString("tr-TR");
+
+function formatBet(value){
+const digits=String(value).replace(/\D/g,"");
+return digits.replace(/\B(?=(\d{3})+(?!\d))/g,".");
+}
+
+function formatBetInput(){
+const input=$("bet");
+const oldValue=input.value;
+const oldPosition=input.selectionStart??oldValue.length;
+const digitsBefore=(oldValue.slice(0,oldPosition).match(/\d/g)||[]).length;
+const digits=oldValue.replace(/\D/g,"");
+const formatted=formatBet(digits);
+
+input.value=formatted;
+
+let position=0;
+let digitCount=0;
+
+while(position<formatted.length&&digitCount<digitsBefore){
+if(/\d/.test(formatted[position]))digitCount++;
+position++;
+}
+
+input.setSelectionRange(position,position);
+}
+
+function getBetValue(){
+return Number($("bet").value.replace(/\./g,""));
+}
+
+$("bet").addEventListener("input",formatBetInput);
+
+function message(text,type="normal"){
+$("message").textContent=text;
+
+if(type==="success"){
+$("message").style.color="#53e69a";
+}else if(type==="error"){
+$("message").style.color="#f07878";
+}else{
+$("message").style.color="#b8e9ca";
+}
+}
+
+async function refreshBalance(){
+const {data:{user}}=await supabase.auth.getUser();
+
+if(!user)return;
+
+const {data,error}=await supabase
+.from("user_balances")
+.select("balance")
+.eq("user_id",user.id)
+.maybeSingle();
+
+if(!error&&data){
+$("balance").textContent=format(data.balance)+" AC";
+}
+
+}
+
+function updateLineButtons(){
+document.querySelectorAll(".line-action").forEach(button=>{
+button.disabled=busy||!gameActive;
+});
+}
+
+function setControls(active){
+gameActive=active;
+
+$("bet").disabled=active;
+$("mineCount").disabled=active;
+
+document.querySelectorAll(".quick-bet").forEach(button=>{
+button.disabled=active;
+});
+
+$("startBtn").classList.toggle("hidden",active);
+$("cashoutBtn").disabled=!active||revealedCells.length===0;
+
+$("newGameBtn").classList.toggle("hidden",active);
+
+updateLineButtons();
+}
+
+function createBoard(){
+$("board").innerHTML="";
+
+for(let i=0;i<25;i++){
+const button=document.createElement("button");
+
+button.type="button";
+button.className="cell";
+button.dataset.cell=i;
+button.textContent="";
+
+button.addEventListener("click",()=>revealCell(i));
+
+$("board").appendChild(button);
+}
+}
+
+function updateStats(multiplier=1,payout=0){
+$("safeCount").textContent=revealedCells.length;
+$("multiplier").textContent=Number(multiplier).toFixed(2)+"x";
+$("potential").textContent=format(payout)+" AC";
+
+$("cashoutBtn").textContent=format(payout)+" AC TAHSİL ET";
+$("cashoutBtn").disabled=!gameActive||revealedCells.length===0||busy;
+}
+
+function renderRevealed(){
+document.querySelectorAll(".cell").forEach(button=>{
+const cell=Number(button.dataset.cell);
+
+button.classList.remove("safe");
+button.textContent="";
+
+if(revealedCells.includes(cell)){
+button.classList.add("safe");
+button.textContent="💎";
+button.disabled=true;
+}else{
+button.disabled=!gameActive;
+}
+});
+}
+
+function renderFinishedMines(minePositions){
+finishedMines=minePositions||[];
+
+document.querySelectorAll(".cell").forEach(button=>{
+const cell=Number(button.dataset.cell);
+
+if(finishedMines.includes(cell)){
+button.classList.add("mine");
+button.textContent="💣";
+button.disabled=true;
+}else if(!revealedCells.includes(cell)){
+button.classList.add("dimmed");
+button.disabled=true;
+}
+});
+}
+
+/* SATIR VE SÜTUNDAKİ 5 KAREYİ SIRAYLA AÇAR */
+async function revealLine(cells){
+if(busy||!gameActive)return;
+
+for(const cell of cells){
+
+if(!gameActive)break;
+
+if(revealedCells.includes(cell))continue;
+
+const success=await revealCell(cell);
+
+if(!success)break;
+}
+}
+
+/* TEK BİR KAREYİ AÇAR */
+async function revealCell(cell){
+if(busy||!gameActive||revealedCells.includes(cell))return false;
+
+busy=true;
+updateLineButtons();
+$("cashoutBtn").disabled=true;
+
+const button=document.querySelector(`.cell[data-cell="${cell}"]`);
+
+if(button)button.disabled=true;
+
+const {data,error}=await supabase.rpc("mines_reveal_cell",{
+p_cell:cell
+});
+
+if(error){
+message(error.message,"error");
+if(button)button.disabled=false;
+busy=false;
+updateLineButtons();
+updateStats(
+gameState?.multiplier||1,
+gameState?.potential_payout||0
+);
+return false;
+}
+
+if(data.result==="mine"){
+gameActive=false;
+finishedMines=data.mine_positions||[];
+revealedCells=data.revealed_cells||revealedCells;
+
+/* CÜCE KIZARIYOR VE KÜFÜR BALONU ÇIKIYOR */
+setDwarf("angry");
+
+renderRevealed();
+renderFinishedMines(finishedMines);
+
+$("gameStatus").textContent="MAYINA BASTIN";
+$("multiplier").textContent="0.00x";
+$("potential").textContent="0 AC";
+$("cashoutBtn").disabled=true;
+
+setControls(false);
+message("💥 Mayına bastın! Bahsini kaybettin.","error");
+
+await refreshBalance();
+
+busy=false;
+updateLineButtons();
+return false;
+}
+
+revealedCells=data.revealed_cells||revealedCells;
+
+/* HER GÜVENLİ KAREDE CÜCE TERLİYOR */
+setDwarf("nervous");
+
+renderRevealed();
+
+gameState={
+...gameState,
+multiplier:data.multiplier,
+potential_payout:data.potential_payout
+};
+
+updateStats(data.multiplier,data.potential_payout);
+
+$("gameStatus").textContent="GÜVENLİ KARE!";
+
+message(
+"💎 Güvenli kare! İstersen devam et veya kazancını tahsil et.",
+"success"
+);
+
+busy=false;
+updateLineButtons();
+$("cashoutBtn").disabled=false;
+
+return true;
+}
+
+/* SATIR BUTONLARI */
+document.querySelectorAll("[data-row]").forEach(button=>{
+button.addEventListener("click",()=>{
+const row=Number(button.dataset.row);
+const cells=[];
+
+for(let column=0;column<5;column++){
+cells.push(row*5+column);
+}
+
+revealLine(cells);
+});
+});
+
+/* SÜTUN BUTONLARI */
+document.querySelectorAll("[data-column]").forEach(button=>{
+button.addEventListener("click",()=>{
+const column=Number(button.dataset.column);
+const cells=[];
+
+for(let row=0;row<5;row++){
+cells.push(row*5+column);
+}
+
+revealLine(cells);
+});
+});
+
+async function startGame(){
+if(busy||gameActive)return;
+
+const bet=getBetValue();
+const mineCount=Number($("mineCount").value);
+
+if(!Number.isSafeInteger(bet)||bet<1){
+message("Geçerli bir bahis miktarı gir.","error");
+return;
+}
+
+if(!Number.isInteger(mineCount)||mineCount<1||mineCount>24){
+message("Mayın sayısı 1 ile 24 arasında olmalı.","error");
+return;
+}
+
+busy=true;
+updateLineButtons();
+$("startBtn").disabled=true;
+message("Oyun hazırlanıyor...");
+
+const {data,error}=await supabase.rpc("mines_start_game",{
+p_bet:bet,
+p_mine_count:mineCount
+});
+
+if(error){
+message(error.message,"error");
+$("startBtn").disabled=false;
+busy=false;
+updateLineButtons();
+return;
+}
+
+gameState=data;
+revealedCells=[];
+finishedMines=[];
+
+/* YENİ OYUNDA CÜCE TEKRAR MUTLU */
+setDwarf("happy");
+
+createBoard();
+setControls(true);
+updateStats(1,bet);
+$("gameStatus").textContent="OYUN DEVAM EDİYOR";
+
+message("Oyun başladı! Güvenli kareleri bul.");
+await refreshBalance();
+
+busy=false;
+$("startBtn").disabled=false;
+updateLineButtons();
+}
+
+async function cashout(){
+if(busy||!gameActive||revealedCells.length===0)return;
+
+busy=true;
+updateLineButtons();
+$("cashoutBtn").disabled=true;
+message("Kazancın tahsil ediliyor...");
+
+const {data,error}=await supabase.rpc("mines_cashout");
+
+if(error){
+message(error.message,"error");
+busy=false;
+updateLineButtons();
+$("cashoutBtn").disabled=false;
+return;
+}
+
+gameActive=false;
+finishedMines=data.mine_positions||[];
+
+/* KAZANÇTA CÜCE RAHATLIYOR */
+setDwarf("happy");
+
+renderFinishedMines(finishedMines);
+
+$("gameStatus").textContent="KAZANÇ TAHSİL EDİLDİ";
+
+updateStats(data.multiplier,data.payout);
+setControls(false);
+
+$("cashoutBtn").disabled=true;
+
+message(
+"🎉 Tebrikler! "+format(data.payout)+" AC kazandın.",
+"success"
+);
+
+await refreshBalance();
+busy=false;
+updateLineButtons();
+}
+
+async function loadGame(){
+const {data,error}=await supabase.rpc("mines_get_game");
+
+if(error){
+message(error.message,"error");
+return;
+}
+
+if(!data.active){
+createBoard();
+setControls(false);
+updateStats(1,0);
+setDwarf("happy");
+return;
+}
+
+gameState=data;
+revealedCells=data.revealed_cells||[];
+
+createBoard();
+renderRevealed();
+setControls(true);
+
+/* DEVAM EDEN OYUNDA CÜCE DURUMU */
+setDwarf(revealedCells.length>0?"nervous":"happy");
+
+$("gameStatus").textContent="OYUN DEVAM EDİYOR";
+
+updateStats(
+data.multiplier,
+data.potential_payout
+);
+
+message("Devam eden oyunun geri yüklendi.");
+
+$("cashoutBtn").disabled=revealedCells.length===0;
+}
+
+function resetGame(){
+if(busy||gameActive)return;
+
+gameState=null;
+revealedCells=[];
+finishedMines=[];
+
+/* YENİ OYUNDA MUTLU HALİNE DÖNER */
+setDwarf("happy");
+
+createBoard();
+setControls(false);
+updateStats(1,0);
+
+$("gameStatus").textContent="OYUNA HAZIR";
+message("Yeni oyun için bahis miktarını belirle.");
+}
+
+document.querySelectorAll(".quick-bet").forEach(button=>{
+button.addEventListener("click",()=>{
+$("bet").value=formatBet(button.dataset.bet);
+$("bet").focus();
+});
+});
+
+$("startBtn").addEventListener("click",startGame);
+$("cashoutBtn").addEventListener("click",cashout);
+$("newGameBtn").addEventListener("click",resetGame);
+
+const {data:{user}}=await supabase.auth.getUser();
+
+createBoard();
+
+if(!user){
+message("Mines oynamak için önce giriş yapmalısın.","error");
+$("startBtn").disabled=true;
+}else{
+await refreshBalance();
+await loadGame();
+}
+</script>
+
+</body>
+</html>

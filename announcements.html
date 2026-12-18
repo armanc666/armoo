@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b12">
+    <title>Duyurular — ARMOO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="announcements.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<header class="navbar">
+    <a href="index.html" class="logo">ARM<span>OO</span><i>.</i></a>
+    <nav class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="index.html#games">Oyunlar</a>
+        <a href="index.html#community">Topluluk</a>
+        <a href="index.html#leaderboard">Sıralama</a>
+        <a href="announcements.html" class="active">Duyurular</a>
+    </nav>
+    <div class="nav-actions announcement-nav-actions">
+        <div id="announcementGuestArea" class="guest-area">
+            <a class="btn-login" href="index.html">Giriş Yap</a>
+            <a class="btn-primary" href="index.html">Hesap Oluştur</a>
+        </div>
+        <div id="announcementUserArea" class="user-area" hidden>
+            <a id="announcementProfileLink" class="profile-nav-link" href="profile.html">Profilim</a>
+            <span id="announcementWelcome" class="welcome-user"></span>
+            <button id="announcementLogout" class="btn-login" type="button">Çıkış</button>
+        </div>
+    </div>
+</header>
+
+<main class="announcement-main">
+    <section class="announcement-hero">
+        <div>
+            <span class="eyebrow"></span>
+            <h1>Duyurular<span class="purple-dot">.</span></h1>
+            <p>ARMOO'daki yenilikleri, oyun güncellemelerini ve önemli haberleri buradan takip et.</p>
+        </div>
+        <div class="announcement-hero-mark">A<span>.</span></div>
+    </section>
+
+    <section id="announcementEditorPanel" class="announcement-editor-panel" hidden>
+        <div class="announcement-panel-heading">
+            <div>
+                <span class="eyebrow">FOUNDER CONTROL</span>
+                <h2 id="editorHeading">Yeni duyuru oluştur</h2>
+            </div>
+            <span class="founder-chip">✦ KURUCU PANELİ</span>
+        </div>
+        <form id="announcementForm" class="announcement-form">
+            <label for="announcementTitle">Duyuru başlığı</label>
+            <input id="announcementTitle" type="text" maxlength="140" placeholder="Örn. ARMOO'ya yeni oyun eklendi!" required>
+
+            <label for="announcementCover">Kapak görseli URL'si <span>(isteğe bağlı)</span></label>
+            <input id="announcementCover" type="url" placeholder="https://...">
+
+            <div class="editor-label-row">
+                <label>İçerik</label>
+                <span>Metni seçip araçları kullanabilirsin.</span>
+            </div>
+            <div class="editor-toolbar" role="toolbar" aria-label="Duyuru metin araçları">
+                <button type="button" data-command="bold" title="Kalın"><b>B</b></button>
+                <button type="button" data-command="italic" title="İtalik"><i>I</i></button>
+                <button type="button" data-command="underline" title="Altı çizili"><u>U</u></button>
+                <span class="toolbar-divider"></span>
+                <select id="editorFont" aria-label="Yazı tipi">
+                    <option value="Arial">Arial</option>
+                    <option value="Inter" selected>Inter</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Verdana">Verdana</option>
+                    <option value="Tahoma">Tahoma</option>
+                    <option value="Courier New">Courier New</option>
+                </select>
+                <select id="editorSize" aria-label="Yazı boyutu">
+                    <option value="2">Küçük</option>
+                    <option value="3" selected>Normal</option>
+                    <option value="4">Büyük</option>
+                    <option value="5">Çok büyük</option>
+                    <option value="6">Başlık</option>
+                </select>
+                <select id="editorHeadingStyle" aria-label="Başlık biçimi">
+                    <option value="P">Normal metin</option>
+                    <option value="H2">Başlık</option>
+                    <option value="H3">Alt başlık</option>
+                    <option value="BLOCKQUOTE">Alıntı</option>
+                </select>
+                <label class="editor-color" title="Yazı rengi">A<input id="editorColor" type="color" value="#f4f5fb" aria-label="Yazı rengi"></label>
+                <span class="toolbar-divider"></span>
+                <button type="button" id="insertLinkButton" title="Bağlantı ekle">🔗</button>
+                <button type="button" id="insertImageUrlButton" title="Görsel URL'si ekle">▧ URL</button>
+                <label class="editor-upload-button" title="Bilgisayardan görsel yükle">＋ Görsel yükle<input id="editorImageUpload" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+            </div>
+            <div id="announcementContent" class="editor-content" contenteditable="true" spellcheck="true" data-placeholder="Duyurunun içeriğini buraya yaz..."></div>
+            <div class="editor-footer">
+                <span>Görseller en fazla 5 MB olabilir. JPG, PNG, WEBP ve GIF desteklenir.</span>
+                <span id="editorStatus" role="status"></span>
+            </div>
+            <div class="announcement-form-actions">
+                <button id="saveAnnouncementButton" class="btn-primary" type="submit">Duyuruyu Yayınla</button>
+                <button id="cancelEditButton" class="btn-login" type="button" hidden>Vazgeç</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="announcement-content-grid">
+        <aside class="announcement-sidebar">
+            <div class="announcement-sidebar-heading">
+                <div><span class="eyebrow">LATEST UPDATES</span><h2>Tüm duyurular</h2></div>
+                <span id="announcementCount" class="announcement-count">0</span>
+            </div>
+            <div id="announcementList" class="announcement-list" aria-live="polite">
+                <p class="announcement-empty">Duyurular yükleniyor...</p>
+            </div>
+        </aside>
+
+        <article id="announcementDetail" class="announcement-detail">
+            <div class="announcement-detail-empty">
+                <div class="detail-empty-icon">✦</div>
+                <h2>ARMOO'dan haberler burada.</h2>
+                <p>Okumak istediğin duyuruyu soldaki listeden seç.</p>
+            </div>
+        </article>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-top">
+        <a href="index.html" class="logo">ARM<span>OO</span><i>.</i></a>
+        <p>Oyna. Yarış. Birlikte eğlen.</p>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 ARMOO. Tüm hakları saklıdır.</span>
+        <p>Armoo bir topluluk ve eğlence platformudur. AC yalnızca platform içinde kullanılan sanal puanlardır; satın alınamaz, nakde çevrilemez, devredilemez ve platform dışında parasal değeri yoktur.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script type="module" src="announcements.js"></script>
+</body>
+</html>

@@ -98,9 +98,8 @@ button { cursor: pointer; }
 .chip-bottom { bottom: 55px; left: 0; }
 
 .section-wrap { max-width: 1240px; width: 84%; margin: 0 auto; }
-.community, .games, .leaderboard { padding-top: 90px; }
+.community, .games, .leaderboard, .today-visitors { padding-top: 90px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 30px; gap: 20px; }
-.eyebrow { display: block; color: var(--purple); font-size: 9px; font-weight: 800; letter-spacing: 2px; margin-bottom: 12px; }
 .section-heading h2 { font-size: clamp(26px,3vw,37px); font-weight: 800; letter-spacing: -1.5px; }
 .section-heading p { color: var(--muted); font-size: 12px; margin-top: 10px; line-height: 1.7; }
 .heading-decoration { color: #666b7e; font-size: 10px; letter-spacing: 2px; }
@@ -151,13 +150,308 @@ button { cursor: pointer; }
 .game-details p { color: var(--muted); font-size: 9px; margin-top: 5px; }
 .soon { color: #a995ff; background: rgba(146,113,255,.1); border: 1px solid rgba(146,113,255,.18); padding: 6px 7px; border-radius: 5px; font-size: 7px; font-weight: 800; white-space: nowrap; }
 
-.leaderboard-box { border: 1px solid var(--border); background: #10141e; border-radius: 15px; overflow: hidden; }
-.leaderboard-head { padding: 16px 24px; display: grid; grid-template-columns: 1fr 1fr 100px; color: #777e90; font-size: 8px; font-weight: 800; letter-spacing: 1.5px; border-bottom: 1px solid var(--border); }
+/* LİDERLİK TABLOSU */
+
+.leaderboard-box {
+    border: 1px solid var(--border);
+    background: #10141e;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.leaderboard-head {
+    padding: 16px 24px;
+    display: grid;
+    grid-template-columns: 1fr 150px 150px;
+    color: #777e90;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid var(--border);
+}
+
 .leaderboard-head span:last-child { text-align: right; }
-.leaderboard-empty { padding: 55px 20px; text-align: center; }
-.trophy-icon { font-size: 37px; filter: grayscale(.3); margin-bottom: 13px; }
-.leaderboard-empty h3 { font-size: 17px; }
-.leaderboard-empty p { color: var(--muted); font-size: 11px; margin-top: 8px; }
+
+.leaderboard-list {
+    max-height: 560px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #514477 #10141e;
+}
+
+.leaderboard-list::-webkit-scrollbar { width: 7px; }
+.leaderboard-list::-webkit-scrollbar-track { background: #10141e; }
+.leaderboard-list::-webkit-scrollbar-thumb { background: #514477; border-radius: 10px; }
+
+.leaderboard-row {
+    min-height: 76px;
+    padding: 12px 24px;
+    display: grid;
+    grid-template-columns: 1fr 150px 150px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    transition: background .2s;
+}
+
+.leaderboard-row:last-child { border-bottom: 0; }
+.leaderboard-row:hover { background: rgba(146,113,255,.055); }
+.leaderboard-first { background: rgba(225,179,91,.045); }
+
+.leaderboard-player {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.leaderboard-rank {
+    width: 25px;
+    flex-shrink: 0;
+    color: #81889b;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.leaderboard-first .leaderboard-rank { color: #f2c978; }
+.leaderboard-second .leaderboard-rank { color: #c3c9d4; }
+.leaderboard-third .leaderboard-rank { color: #cd936b; }
+
+.leaderboard-avatar,
+.visitor-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #252039;
+    border: 1px solid rgba(146,113,255,.3);
+    color: #d8ccff;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.leaderboard-avatar img,
+.visitor-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-fallback { background: linear-gradient(135deg,#302653,#171c2d); }
+
+.leaderboard-username,
+.leaderboard-name {
+    font-size: 12px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.leaderboard-name,
+.visitor-profile-link {
+    transition: color .2s;
+}
+
+.leaderboard-name:hover,
+.visitor-profile-link:hover {
+    color: var(--purple);
+}
+
+.leaderboard-role {
+    display: block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+/* Roller kutu değil, yalnızca renkli yazı */
+.leaderboard-role.role-founder,
+.visitor-role.role-founder {
+    color: #f3ca79;
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+.leaderboard-role.role-admin,
+.visitor-role.role-admin {
+    color: #ff8e9e;
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+.leaderboard-role.role-moderator,
+.visitor-role.role-moderator {
+    color: #79d9ff;
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+.leaderboard-role.role-vip,
+.visitor-role.role-vip {
+    color: #c3a6ff;
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+.leaderboard-role.role-member,
+.visitor-role.role-member {
+    color: #e58bd4;
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+.leaderboard-balance {
+    text-align: right;
+    color: #f2c978;
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.leaderboard-status {
+    padding: 35px 20px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* ZİYARET GEÇMİŞİ */
+
+.today-visitors {
+    padding-bottom: 10px;
+}
+
+.today-visitors-box,
+.visitors-box {
+    width: 100%;
+    min-height: 120px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: #10141e;
+    overflow: hidden;
+}
+
+.today-visitors-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-height: 100px;
+    max-height: 360px;
+    padding: 8px 18px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #514477 #10141e;
+}
+
+.today-visitors-list::-webkit-scrollbar { width: 7px; }
+.today-visitors-list::-webkit-scrollbar-track { background: #10141e; }
+.today-visitors-list::-webkit-scrollbar-thumb { background: #514477; border-radius: 10px; }
+
+/* Script tarafından oluşturulan ziyaret satırları */
+.visitor-card {
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 8px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid var(--border);
+    transition: background .2s;
+}
+
+.visitor-card:last-child { border-bottom: 0; }
+.visitor-card:hover { background: rgba(146,113,255,.045); }
+
+.visitor-card .visitor-avatar {
+    width: 42px;
+    height: 42px;
+}
+
+.visitor-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.visitor-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.visitor-name,
+.visitor-username {
+    max-width: 180px;
+    color: #e8e9f2;
+    font-size: 11px;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.visitor-role {
+    display: block;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.visitor-visit-time {
+    margin-left: auto;
+    flex-shrink: 0;
+    color: #9298aa;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.visitor-item {
+    min-width: 115px;
+    max-width: 140px;
+    padding: 4px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-right: 1px solid var(--border);
+}
+
+.visitor-item:last-child { border-right: 0; }
+
+.visitor-avatar {
+    width: 48px;
+    height: 48px;
+}
+
+.visitors-status,
+#todayVisitorsStatus {
+    width: 100%;
+    min-height: 80px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* HAKKIMIZDA VE FOOTER */
 
 .about { padding-top: 90px; padding-bottom: 100px; }
 .about-box { min-height: 260px; border: 1px solid rgba(146,113,255,.2); border-radius: 20px; background: radial-gradient(ellipse at 85% 50%,rgba(116,78,235,.17),transparent 45%),#121522; padding: 48px 55px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; }
@@ -173,6 +467,8 @@ button { cursor: pointer; }
 .footer-bottom span { color: #7e8494; font-size: 10px; white-space: nowrap; }
 .footer-bottom p { max-width: 700px; color: #73798a; font-size: 9px; line-height: 1.8; }
 
+/* GİRİŞ VE KAYIT PENCERESİ */
+
 .modal-overlay { position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.75); backdrop-filter: blur(9px); }
 .auth-modal { position: relative; width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto; background: #141826; border: 1px solid var(--border); border-radius: 18px; padding: 35px; box-shadow: 0 25px 90px #000a; }
 .modal-close { position: absolute; right: 18px; top: 14px; background: none; color: #aaa; border: 0; font-size: 27px; }
@@ -185,6 +481,8 @@ button { cursor: pointer; }
 .auth-submit { width: 100%; padding: 14px; margin-top: 15px; }
 .auth-switch { color: var(--muted); font-size: 11px; margin-top: 22px; text-align: center; }
 .auth-switch button { border: 0; background: none; color: var(--purple); font-weight: 800; }
+
+/* SOHBET */
 
 .chat-widget { position: fixed; right: 25px; bottom: 25px; z-index: 300; }
 .chat-toggle { width: 55px; height: 55px; border: 0; border-radius: 17px; background: linear-gradient(135deg,#9b7bff,#6745df); color: white; font-size: 22px; box-shadow: 0 8px 30px #704ce966; }
@@ -205,6 +503,8 @@ button { cursor: pointer; }
 .chat-form button { width: 38px; border: 0; border-radius: 8px; background: var(--purple2); color: white; }
 .chat-status { min-height: 18px; color: var(--muted); font-size: 9px; padding: 0 12px 8px; }
 
+/* TABLET */
+
 @media (max-width: 1000px) {
     .navbar { padding: 0 4%; }
     .nav-links { gap: 17px; }
@@ -212,6 +512,9 @@ button { cursor: pointer; }
     .section-wrap { width: 90%; }
     .games-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+/* TELEFON */
+
 @media (max-width: 700px) {
     .navbar { height: auto; min-height: 70px; flex-wrap: wrap; padding: 14px 5%; gap: 15px; }
     .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
@@ -229,7 +532,7 @@ button { cursor: pointer; }
     .chip-top { right: 0; top: 20px; }
     .chip-bottom { left: 0; bottom: 15px; }
     .section-wrap { width: 88%; }
-    .community, .games, .leaderboard { padding-top: 65px; }
+    .community, .games, .leaderboard, .today-visitors { padding-top: 65px; }
     .access-grid { grid-template-columns: 1fr; gap: 13px; }
     .access-card { min-height: 190px; }
     .games-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -242,9 +545,84 @@ button { cursor: pointer; }
     .footer-bottom { flex-direction: column; gap: 15px; }
     .footer-top { align-items: start; flex-direction: column; gap: 10px; }
     .chat-window { width: min(340px, calc(100vw - 35px)); right: -5px; height: 420px; }
+
+    .leaderboard-head {
+        grid-template-columns: minmax(0, 1fr) 85px 105px;
+        padding: 14px 12px;
+        font-size: 7px;
+        letter-spacing: .7px;
+    }
+
+    .leaderboard-row {
+        grid-template-columns: minmax(0, 1fr) 85px 105px;
+        padding: 11px 12px;
+        min-height: 68px;
+    }
+
+    .leaderboard-player { gap: 7px; }
+    .leaderboard-rank { width: 18px; font-size: 10px; }
+
+    .leaderboard-avatar {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+    }
+
+    .leaderboard-username,
+    .leaderboard-name { font-size: 10px; }
+
+    .leaderboard-balance { font-size: 9px; }
+
+    .visitor-card {
+        min-height: 62px;
+        gap: 9px;
+        padding: 9px 4px;
+    }
+
+    .visitor-card .visitor-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .visitor-name { font-size: 10px; }
+    .visitor-visit-time { font-size: 9px; }
 }
+
 @media (max-width: 390px) {
     .games-grid { grid-template-columns: 1fr; }
     .hero h1 { font-size: 41px; }
     .guest-area { gap: 6px; }
+}
+#leaderboardStatus {
+    display: none !important;
+}
+/* SAĞ SIRALAMA ALANI HİZALAMA */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, .88fr);
+    align-items: center;
+}
+
+.hero-ranking {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 0 0 auto;
+    align-self: center;
+    box-sizing: border-box;
+}
+
+.hero-ranking > * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-ranking {
+        margin: 30px auto 0;
+        max-width: 620px;
+    }
 }

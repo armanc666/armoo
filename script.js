@@ -36,6 +36,7 @@ let chatChannel = null;
 let balanceChannel = null;
 let chatLoading = false;
 let balanceLoading = false;
+let lastVisitRecordedUserId = null;
 
 function formatNumber(value) {
     return Number(value || 0).toLocaleString("tr-TR");
@@ -120,6 +121,13 @@ async function updateUserArea(user) {
     }
 
     currentUser = user;
+
+    if (!user) {
+        lastVisitRecordedUserId = null;
+    } else if (lastVisitRecordedUserId !== user.id) {
+        lastVisitRecordedUserId = user.id;
+        void recordDailyVisit(user.id);
+    }
 
     if (!user) {
         if (guestArea) guestArea.hidden = false;
@@ -469,7 +477,7 @@ $("registerForm")?.addEventListener("submit", async event => {
         email,
         password,
         options: {
-            data: { username }
+            data: { username, avatar_url: DEFAULT_AVATAR }
         }
     });
 
@@ -534,8 +542,288 @@ supabase.auth.onAuthStateChange((_event, session) => {
     });
 });
 
+const DEFAULT_AVATAR = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" rx="50" fill="#171b2b"/>
+    <circle cx="50" cy="50" r="45" fill="none" stroke="#b18cff" stroke-width="2"/>
+    <path d="M26 70 48 27h8l22 43H64l-5-11H40l-5 11z" fill="#f0e8ff"/>
+    <path d="M45 49h10l-5-11z" fill="#b18cff"/>
+    <circle cx="77" cy="72" r="5" fill="#b18cff"/>
+</svg>`);
+
+function makeAvatar(url, username, className) {
+    const image = document.createElement("img");
+    image.className = className;
+    image.src = url || DEFAULT_AVATAR;
+    image.alt = username ? username + " profil fotoğrafı" : "ARMOO profil fotoğrafı";
+    image.loading = "lazy";
+    image.onerror = () => {
+        if (image.src !== DEFAULT_AVATAR) {
+            image.src = DEFAULT_AVATAR;
+        }
+    };
+    return image;
+}
+
+function roleLabel(role) {
+    const normalized = String(role || "ÜYE").trim().toLocaleUpperCase("tr-TR");
+
+    if (normalized.includes("FOUNDER") || normalized.includes("KURUCU")) {
+        return { label: "KURUCU", className: "role-founder" };
+    }
+    if (normalized.includes("ADMIN")) {
+        return { label: "ADMIN", className: "role-admin" };
+    }
+    if (normalized.includes("MOD")) {
+        return { label: "MODERATÖR", className: "role-moderator" };
+    }
+    if (normalized.includes("VIP")) {
+        return { label: "VIP", className: "role-vip" };
+    }
+
+    return { label: "ÜYE", className: "role-member" };
+}
+
+async function loadLeaderboard() {
+    const list = $("leaderboardList");
+    const status = $("leaderboardStatus");
+    if (!list) return;
+
+    const { data, error } = await supabase.rpc("get_leaderboard");
+    if (error) {
+        console.error("ARMOO sıralaması yüklenemedi:", error.message);
+        list.innerHTML = '<div class="leaderboard-empty"><h3>Sıralama şu anda yüklenemiyor.</h3><p>Lütfen biraz sonra tekrar dene.</p></div>';
+        if (status) status.textContent = "Sıralama verileri alınamadı.";
+        return;
+    }
+
+    list.replaceChildren();
+    const players = data || [];
+
+    if (!players.length) {
+        list.innerHTML = '<div class="leaderboard-empty"><div class="trophy-icon">🏆</div><h3>Henüz oyuncu yok.</h3><p>İlk kayıt olan sen ol!</p></div>';
+        if (status) status.textContent = "";
+        return;
+    }
+
+    const usernames = [...new Set(players.map(player => player.username).filter(Boolean))];
+    const profileMap = {};
+
+    if (usernames.length) {
+        const { data: profiles, error: profileError } = await supabase
+            .from("profiles")
+            .select("user_id, username")
+            .in("username", usernames);
+
+        if (profileError) {
+            console.error("Sıralama profil bağlantıları yüklenemedi:", profileError.message);
+        } else {
+            (profiles || []).forEach(profile => {
+                profileMap[profile.username] = profile.user_id;
+            });
+        }
+    }
+
+    players.forEach((player, index) => {
+        const row = document.createElement("div");
+        row.className = "leaderboard-row";
+
+        const playerCell = document.createElement("div");
+        playerCell.className = "leaderboard-player";
+
+        const rank = document.createElement("span");
+        rank.className = "leaderboard-rank";
+        rank.textContent = "#" + (index + 1);
+
+        const username = player.username || "İsimsiz oyuncu";
+        const userId = player.user_id || profileMap[username];
+        const avatar = makeAvatar(player.avatar_url, username, "leaderboard-avatar");
+
+        const name = document.createElement("span");
+        name.className = "leaderboard-name";
+        name.textContent = username;
+
+        const profileContent = document.createElement(userId ? "a" : "span");
+        profileContent.className = "leaderboard-profile-link";
+        profileContent.style.display = "inline-flex";
+        profileContent.style.alignItems = "center";
+        profileContent.style.gap = "10px";
+        profileContent.style.minWidth = "0";
+        profileContent.style.color = "inherit";
+        profileContent.style.textDecoration = "none";
+
+        if (userId) {
+            profileContent.href = "profile.html?id=" + encodeURIComponent(userId);
+            profileContent.title = username + " profilini görüntüle";
+        }
+
+        profileContent.append(avatar, name);
+        playerCell.append(rank, profileContent);
+
+        const role = document.createElement("span");
+        const roleInfo = roleLabel(player.role);
+        role.className = "leaderboard-role " + roleInfo.className;
+        role.textContent = roleInfo.label;
+
+        const balance = document.createElement("span");
+        balance.className = "leaderboard-balance";
+        balance.textContent = formatNumber(player.balance) + " AC";
+
+        row.append(playerCell, role, balance);
+        list.appendChild(row);
+    });
+
+    if (status) status.textContent = players.length + " oyuncu listeleniyor.";
+}
+
+function formatVisitDate(value) {
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "Tarih bilinmiyor";
+
+    return new Intl.DateTimeFormat("tr-TR", {
+        timeZone: "Europe/Istanbul",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    }).format(date);
+}
+
+function updateVisitHistoryHeading() {
+    const section = $("today-visitors");
+    if (!section) return;
+
+    const eyebrow = section.querySelector(".section-heading .eyebrow");
+    const heading = section.querySelector(".section-heading h2");
+    const description = section.querySelector(".section-heading p");
+    const boxTitle = section.querySelector(".today-visitors-top strong");
+    const liveLabel = section.querySelector(".visitor-live-dot");
+    const dateLabel = $("visitorDate");
+
+    if (eyebrow) eyebrow.textContent = "VISIT HISTORY";
+    if (heading) heading.innerHTML = 'Ziyaret Geçmişi<span class="purple-dot">.</span>';
+    if (description) description.textContent = "Oyuncuların her günkü ilk ziyaretleri tarih ve saat bilgisiyle listelenir.";
+    if (boxTitle) boxTitle.textContent = "SON ZİYARETLER";
+    if (liveLabel) liveLabel.textContent = "● GEÇMİŞ";
+    if (dateLabel) dateLabel.hidden = true;
+}
+
+async function recordDailyVisit(userId) {
+    const { error } = await supabase.rpc("record_daily_visit");
+
+    if (error) {
+        console.error("Günlük ziyaret kaydedilemedi:", error.message);
+        if (lastVisitRecordedUserId === userId) {
+            lastVisitRecordedUserId = null;
+        }
+        return;
+    }
+
+    await loadVisitHistory();
+}
+
+async function loadVisitHistory() {
+    const list = $("todayVisitorsList");
+    const status = $("todayVisitorsStatus");
+    if (!list) return;
+
+    updateVisitHistoryHeading();
+
+    list.style.flexDirection = "column";
+    list.style.alignItems = "stretch";
+    list.style.gap = "0";
+    list.style.maxHeight = "360px";
+    list.style.overflowY = "auto";
+    list.style.overflowX = "hidden";
+
+    const { data, error } = await supabase.rpc("get_visit_history");
+    if (error) {
+        console.error("Ziyaret geçmişi yüklenemedi:", error.message);
+        list.innerHTML = '<p class="visitor-empty">Ziyaret geçmişi şu anda yüklenemiyor.</p>';
+        if (status) status.textContent = "Ziyaret geçmişi alınamadı.";
+        return;
+    }
+
+    list.replaceChildren();
+    const visits = data || [];
+
+    if (!visits.length) {
+        const empty = document.createElement("p");
+        empty.className = "visitor-empty";
+        empty.textContent = "Henüz ziyaret kaydı bulunmuyor.";
+        list.appendChild(empty);
+        if (status) status.textContent = "";
+        return;
+    }
+
+    visits.forEach(visit => {
+        const card = document.createElement("div");
+        card.className = "visitor-card";
+        card.style.width = "100%";
+        card.style.flex = "0 0 auto";
+        card.style.flexDirection = "row";
+        card.style.alignItems = "center";
+        card.style.textAlign = "left";
+        card.style.padding = "10px 2px";
+        card.style.borderBottom = "1px solid rgba(255,255,255,.06)";
+        card.style.gap = "12px";
+
+        const username = visit.username || "Oyuncu";
+        const avatar = makeAvatar(visit.avatar_url, username, "visitor-avatar");
+        const name = document.createElement("span");
+        name.className = "visitor-name";
+        name.textContent = username;
+        name.style.width = "auto";
+        name.style.maxWidth = "180px";
+
+        const profileContent = document.createElement(visit.user_id ? "a" : "span");
+        profileContent.className = "visitor-profile-link";
+        profileContent.style.display = "inline-flex";
+        profileContent.style.alignItems = "center";
+        profileContent.style.gap = "10px";
+        profileContent.style.minWidth = "0";
+        profileContent.style.color = "inherit";
+        profileContent.style.textDecoration = "none";
+
+        if (visit.user_id) {
+            profileContent.href = "profile.html?id=" + encodeURIComponent(visit.user_id);
+            profileContent.title = username + " profilini görüntüle";
+        }
+
+        profileContent.append(avatar, name);
+
+        const roleInfo = roleLabel(visit.role);
+        const role = document.createElement("span");
+        role.className = "visitor-role " + roleInfo.className;
+        role.textContent = roleInfo.label;
+        role.style.whiteSpace = "nowrap";
+
+        const date = document.createElement("time");
+        date.className = "visitor-visit-time";
+        date.dateTime = visit.visited_at;
+        date.textContent = formatVisitDate(visit.visited_at);
+        date.style.marginLeft = "auto";
+        date.style.color = "var(--muted)";
+        date.style.fontSize = "10px";
+        date.style.whiteSpace = "nowrap";
+        date.style.fontVariantNumeric = "tabular-nums";
+
+        card.append(profileContent, role, date);
+        list.appendChild(card);
+    });
+
+    if (status) status.textContent = visits.length + " ziyaret kaydı listeleniyor.";
+}
+
+async function loadPublicSections() {
+    await Promise.all([loadLeaderboard(), loadVisitHistory()]);
+}
+
 async function initializePage() {
     await updateUserArea();
+    await loadPublicSections();
     startChatRealtime();
 }
 
@@ -552,3 +840,7 @@ setInterval(() => {
         loadChatMessages();
     }
 }, 8000);
+
+setInterval(() => {
+    loadPublicSections();
+}, 60000);

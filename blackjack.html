@@ -143,7 +143,7 @@ flex-wrap:wrap
 }
 
 input{
-width:130px;
+width:150px;
 padding:12px;
 border-radius:8px;
 background:#080e0b;
@@ -176,9 +176,7 @@ transform:translateY(-2px);
 box-shadow:0 5px 12px #0004;
 }
 
-button:active{
-transform:scale(.97);
-}
+button:active{transform:scale(.97)}
 
 button:disabled{
 opacity:.4;
@@ -190,6 +188,27 @@ box-shadow:none;
 button.secondary{background:#26392d;color:white}
 button.gold{background:#d7a63b;color:#1b1608}
 button.red{background:#a83d42;color:white}
+
+.quick-bets{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+margin-top:13px;
+}
+
+.quick-bet{
+background:#1b3024;
+color:#8ef0b5;
+border:1px solid #326447;
+padding:10px 15px;
+font-size:13px;
+border-radius:8px;
+}
+
+.quick-bet:hover{
+background:#254b35;
+border-color:#43d889;
+}
 
 .actions{
 display:flex;
@@ -219,16 +238,9 @@ line-height:1.7
 
 .hidden{display:none!important}
 
-/* Kart animasyonları */
 @keyframes cardDeal{
-from{
-opacity:0;
-transform:translateY(-18px) scale(.88) rotate(-4deg);
-}
-to{
-opacity:1;
-transform:translateY(0) scale(1) rotate(0);
-}
+from{opacity:0;transform:translateY(-18px) scale(.88) rotate(-4deg)}
+to{opacity:1;transform:translateY(0) scale(1) rotate(0)}
 }
 
 @keyframes fadeIn{
@@ -241,7 +253,6 @@ to{opacity:1;transform:translateY(0)}
 50%{outline-color:#36d88a}
 }
 
-/* Kartlar sırayla belirsin */
 .cards .card:nth-child(2){animation-delay:.06s}
 .cards .card:nth-child(3){animation-delay:.12s}
 .cards .card:nth-child(4){animation-delay:.18s}
@@ -260,9 +271,9 @@ padding:28px 10px
 .controls{padding:15px}
 .actions button{flex:1;min-width:40%}
 h1{font-size:22px}
+.quick-bet{flex:1;min-width:40%}
 }
 
-/* Hareket azaltma tercihi olan cihazlara saygı */
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{
 animation-duration:.01ms!important;
@@ -301,8 +312,15 @@ transition-duration:.01ms!important;
 <div id="betArea">
 <div class="bet-row">
 <label for="bet">Bahis (AC)</label>
-<input id="bet" type="number" min="2" step="2" value="20">
+<input id="bet" type="text" inputmode="numeric" autocomplete="off" value="20">
 <button id="startBtn" onclick="startGame()">OYUNA BAŞLA</button>
+</div>
+
+<div class="quick-bets">
+<button type="button" class="quick-bet" data-bet="1000">1.000 AC</button>
+<button type="button" class="quick-bet" data-bet="10000">10.000 AC</button>
+<button type="button" class="quick-bet" data-bet="100000">100.000 AC</button>
+<button type="button" class="quick-bet" data-bet="1000000">1.000.000 AC</button>
 </div>
 </div>
 
@@ -332,6 +350,41 @@ const supabase = createClient(
 
 const $ = id => document.getElementById(id);
 let busy = false;
+
+// Bahis miktarını binlik noktalara ayırır.
+function formatBet(value){
+const digits=String(value).replace(/\D/g,"");
+return digits.replace(/\B(?=(\d{3})+(?!\d))/g,".");
+}
+
+// Yazılan bahis miktarını biçimlendirirken imleci korur.
+function formatBetInput(){
+const input=$("bet");
+const oldValue=input.value;
+const oldPosition=input.selectionStart ?? oldValue.length;
+const digitsBefore=(oldValue.slice(0,oldPosition).match(/\d/g)||[]).length;
+const digits=oldValue.replace(/\D/g,"");
+const formatted=formatBet(digits);
+
+input.value=formatted;
+
+let position=0;
+let digitCount=0;
+
+while(position<formatted.length&&digitCount<digitsBefore){
+if(/\d/.test(formatted[position]))digitCount++;
+position++;
+}
+
+input.setSelectionRange(position,position);
+}
+
+// Noktaları kaldırıp gerçek sayısal bahis değerini alır.
+function getBetValue(){
+return Number($("bet").value.replace(/\./g,""));
+}
+
+$("bet").addEventListener("input",formatBetInput);
 
 function message(text){
 $("message").textContent=text;
@@ -449,9 +502,9 @@ return data;
 async function startGame(){
 if(busy)return;
 
-const bet=Number($("bet").value);
+const bet=getBetValue();
 
-if(!Number.isInteger(bet)||bet<2||bet%2!==0){
+if(!Number.isSafeInteger(bet)||bet<2||bet%2!==0){
 message("Bahis en az 2 AC ve çift sayı olmalı.");
 return;
 }
@@ -524,6 +577,14 @@ message("Kartlar iki ele ayrıldı!");
 await refreshBalance();
 busy=false;
 }
+
+// Hızlı bahis butonları
+document.querySelectorAll(".quick-bet").forEach(button=>{
+button.addEventListener("click",()=>{
+$("bet").value=formatBet(button.dataset.bet);
+$("bet").focus();
+});
+});
 
 window.startGame=startGame;
 window.playAction=playAction;

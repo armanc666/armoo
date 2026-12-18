@@ -19,7 +19,7 @@
             gap: 7px;
             min-height: 38px;
             padding: 0 13px;
-            margin-right: 10px;
+            margin-right: 0;
             border: 1px solid rgba(225, 179, 91, .28);
             border-radius: 10px;
             background: linear-gradient(135deg, rgba(225, 179, 91, .13), rgba(180, 129, 47, .07));
@@ -37,6 +37,207 @@
         .nav-user-balance .balance-value {
             color: #ffe0a0;
             font-variant-numeric: tabular-nums;
+        }
+
+        /* BİLDİRİM ZİLİ */
+        .notification-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .notification-button {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(146, 113, 255, .25);
+            border-radius: 11px;
+            background: linear-gradient(145deg, #191c2b, #111521);
+            color: #e9e4ff;
+            font-size: 19px;
+            position: relative;
+            transition: .2s ease;
+        }
+
+        .notification-button:hover,
+        .notification-button[aria-expanded="true"] {
+            border-color: rgba(146, 113, 255, .7);
+            background: #201b35;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 22px rgba(116, 79, 235, .17);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            min-width: 19px;
+            height: 19px;
+            display: grid;
+            place-items: center;
+            padding: 0 5px;
+            border: 2px solid #090b12;
+            border-radius: 20px;
+            background: #ed4968;
+            color: white;
+            font-size: 9px;
+            font-weight: 900;
+            line-height: 1;
+            box-shadow: 0 2px 10px rgba(237, 73, 104, .35);
+        }
+
+        .notification-panel {
+            position: absolute;
+            top: calc(100% + 13px);
+            right: 0;
+            width: 330px;
+            max-width: calc(100vw - 30px);
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid rgba(146, 113, 255, .2);
+            border-radius: 15px;
+            background: #121725;
+            box-shadow: 0 20px 55px rgba(0, 0, 0, .55);
+            z-index: 250;
+        }
+
+        .notification-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 16px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            color: #f4f5fb;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .notification-header span:last-child {
+            color: #a995ff;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .notification-items {
+            max-height: 330px;
+            overflow-y: auto;
+            padding: 5px 12px;
+        }
+
+        .notification-item {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding: 14px 9px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            color: #f1efff;
+            text-decoration: none;
+            transition: background .2s;
+        }
+
+        .notification-item:last-child {
+            border-bottom: 0;
+        }
+
+        .notification-item:hover {
+            background: rgba(146, 113, 255, .09);
+        }
+
+        .notification-item strong {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .notification-item span {
+            color: #9298aa;
+            font-size: 10px;
+        }
+
+        .notification-empty {
+            padding: 24px 12px;
+            color: #9298aa;
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* ANA SAYFA DUYURU UYARISI */
+        .announcement-alert {
+            width: min(1100px, 90%);
+            margin: 20px auto 0;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid rgba(146, 113, 255, .3);
+            border-radius: 13px;
+            background: linear-gradient(110deg, rgba(107, 75, 210, .18), rgba(24, 28, 45, .88));
+            box-shadow: 0 10px 30px rgba(0,0,0,.13);
+        }
+
+        .announcement-alert-icon {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: rgba(146, 113, 255, .16);
+            color: #c8b8ff;
+            font-size: 18px;
+        }
+
+        .announcement-alert-content {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .announcement-alert-content strong {
+            display: block;
+            color: #eee9ff;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .announcement-alert-content span {
+            display: block;
+            color: #aaa5bd;
+            font-size: 10px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .announcement-alert-link {
+            flex-shrink: 0;
+            padding: 9px 13px;
+            border: 1px solid rgba(146, 113, 255, .35);
+            border-radius: 8px;
+            background: rgba(146, 113, 255, .14);
+            color: #d9ceff;
+            font-size: 10px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .announcement-alert-link:hover {
+            background: rgba(146, 113, 255, .28);
+        }
+
+        .announcement-alert-close {
+            width: 25px;
+            height: 25px;
+            flex-shrink: 0;
+            border: 0;
+            background: transparent;
+            color: #9298aa;
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        .announcement-alert-close:hover {
+            color: white;
         }
 
         .game-card.game-available {
@@ -81,11 +282,112 @@
             transition: opacity .25s ease;
         }
 
-        @media (max-width: 650px) {
+        /* HERO İÇİNDE SIRALAMA PANELİ */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(340px, 0.88fr);
+            align-items: center;
+            gap: clamp(28px, 4vw, 64px);
+        }
+
+        .hero-ranking {
+            width: 100%;
+            max-width: 620px;
+            min-width: 0;
+            max-height: 520px;
+            overflow: hidden;
+            margin: 0 0 0 auto;
+            padding: 26px;
+            border: 1px solid rgba(255, 255, 255, .09);
+            border-radius: 22px;
+            background: linear-gradient(145deg, rgba(22, 25, 39, .94), rgba(11, 13, 22, .96));
+            box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+        }
+
+        .hero-ranking .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .hero-ranking .section-heading h2 {
+            font-size: clamp(22px, 2.2vw, 30px);
+        }
+
+        .hero-ranking .section-heading p {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .hero-ranking .leaderboard-box {
+            max-height: 330px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        .hero-ranking .leaderboard-list {
+            max-height: 270px;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-ranking {
+                max-width: 620px;
+                margin: 30px auto 0;
+                max-height: none;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .notification-button {
+                width: 35px;
+                height: 35px;
+                font-size: 17px;
+            }
+
+            .notification-panel {
+                right: -55px;
+                width: min(330px, calc(100vw - 25px));
+            }
+
+            .announcement-alert {
+                width: 90%;
+                padding: 12px;
+                gap: 9px;
+            }
+
+            .announcement-alert-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 15px;
+            }
+
+            .announcement-alert-content strong {
+                font-size: 10px;
+            }
+
+            .announcement-alert-content span {
+                font-size: 9px;
+            }
+
+            .announcement-alert-link {
+                padding: 8px;
+                font-size: 9px;
+            }
+
+            .announcement-alert-close {
+                width: 18px;
+            }
+
+            .hero-ranking {
+                padding: 18px;
+            }
+
             .nav-user-balance {
                 min-height: 34px;
                 padding: 0 9px;
-                margin-right: 6px;
                 gap: 5px;
                 font-size: 12px;
             }
@@ -99,6 +401,21 @@
                 background: rgba(8, 10, 18, .85);
             }
         }
+
+        @media (max-width: 390px) {
+            .user-area {
+                gap: 7px;
+            }
+
+            .profile-nav-link {
+                font-size: 10px;
+            }
+
+            .nav-user-balance {
+                padding: 0 7px;
+                font-size: 10px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -110,10 +427,12 @@
     <a href="index.html" class="logo">ARM<span>OO</span><i>.</i></a>
 
     <nav class="nav-links">
+        <a href="tickets.html">İstek / Öneri / Soru</a>
         <a href="index.html" class="active">Ana Sayfa</a>
         <a href="#games">Oyunlar</a>
         <a href="#community">Topluluk</a>
         <a href="#leaderboard">Sıralama</a>
+        <a href="announcements.html">Duyurular</a>
     </nav>
 
     <div class="nav-actions">
@@ -123,16 +442,52 @@
         </div>
 
         <div id="userArea" class="user-area" hidden>
+
+            <div class="notification-wrapper" id="notificationWrap">
+                <button
+                    type="button"
+                    id="notificationBell"
+                    class="notification-button"
+                    aria-label="Duyurular"
+                    aria-expanded="false"
+                    aria-controls="notificationDropdown"
+                    title="Duyurular"
+                >♢
+                    <span id="notificationBadge" class="notification-count" hidden>0</span>
+                </button>
+
+                <div id="notificationDropdown" class="notification-panel" hidden>
+                    <div class="notification-header">
+                        <span>DUYURULAR</span>
+                        <span id="notificationDropdownCount">0 okunmamış</span>
+                    </div>
+                    <div id="notificationItems" class="notification-items">
+                        <p class="notification-empty">Duyurular yükleniyor...</p>
+                    </div>
+                </div>
+            </div>
+
             <div id="navBalance" class="nav-user-balance" title="Sanal AC bakiyen">
                 <span class="balance-icon">✦</span>
                 <span id="navBalanceValue" class="balance-value">— AC</span>
             </div>
+
             <a id="profileLink" href="profile.html" class="profile-nav-link">Profilim</a>
             <span id="welcomeUser" class="welcome-user"></span>
             <button id="logoutButton" class="btn-login">Çıkış</button>
         </div>
     </div>
 </header>
+
+<div id="announcementAlert" class="announcement-alert" hidden>
+    <div class="announcement-alert-icon">✦</div>
+    <div class="announcement-alert-content">
+        <strong>Bir bildirimin var, hemen oku!</strong>
+        <span id="announcementAlertText">Yeni ARMOO duyuruları seni bekliyor.</span>
+    </div>
+    <a id="announcementAlertLink" class="announcement-alert-link" href="announcements.html">Duyuruyu Oku ↗</a>
+    <button type="button" id="announcementAlertClose" class="announcement-alert-close" aria-label="Uyarıyı kapat">×</button>
+</div>
 
 <main>
 
@@ -153,28 +508,31 @@
             </div>
         </div>
 
-        <div class="hero-art">
-            <div class="art-circle circle-large"></div>
-            <div class="art-circle circle-small"></div>
-            <div class="art-ring ring-one"></div>
-            <div class="art-ring ring-two"></div>
-
-            <div class="art-core">
-                <div class="core-symbol">A<span>.</span></div>
-                <div class="core-name">ARMOO</div>
-                <div class="core-subtitle">PLAY DIFFERENT</div>
+        <section class="leaderboard hero-ranking" id="leaderboard">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">THE TOP PLAYERS</span>
+                    <h2>ARMOO Sıralaması<span class="purple-dot">.</span></h2>
+                    <p>Bütün oyuncular AC bakiyelerine göre en yüksekten en düşüğe sıralanır.</p>
+                </div>
+                <span class="heading-decoration">TOP PLAYERS</span>
             </div>
 
-            <div class="art-chip chip-top">
-                <span class="chip-icon">🎮</span>
-                <div><b>GAME CENTER</b><small>Oyun zamanı</small></div>
+            <div class="leaderboard-box">
+                <div class="leaderboard-head">
+                    <span>OYUNCU</span>
+                    <span>ROL</span>
+                    <span>AC BAKİYESİ</span>
+                </div>
+                <div id="leaderboardList" class="leaderboard-list" aria-live="polite">
+                    <div class="leaderboard-empty">
+                        <div class="trophy-icon">🏆</div>
+                        <h3>Sıralama yükleniyor...</h3>
+                    </div>
+                </div>
+                <p id="leaderboardStatus" class="public-list-status" aria-live="polite"></p>
             </div>
-
-            <div class="art-chip chip-bottom">
-                <span class="chip-icon">🏆</span>
-                <div><b>LEADERBOARD</b><small>Zirveye oyna</small></div>
-            </div>
-        </div>
+        </section>
     </section>
 
     <section class="community section-wrap" id="community">
@@ -260,13 +618,20 @@
                     </div>
                 </a>
 
-                <article class="game-card">
+                <a href="mines.html" class="game-card game-available" aria-label="Mines oyna">
                     <div class="game-cover cover-mines">
-                        <span class="cover-symbol">✳</span><span class="cover-small">MINES</span>
+                        <span class="cover-symbol">✳</span>
+                        <span class="cover-small">MINES</span>
                         <span class="cover-number">✦</span>
                     </div>
-                    <div class="game-details"><div><h4>Mines</h4><p>Doğru kareleri bul.</p></div><span class="soon">YAKINDA</span></div>
-                </article>
+                    <div class="game-details">
+                        <div>
+                            <h4>Mines</h4>
+                            <p>Doğru kareleri bul.</p>
+                        </div>
+                        <span class="soon">OYNA ↗</span>
+                    </div>
+                </a>
 
                 <article class="game-card">
                     <div class="game-cover cover-dice">
@@ -309,7 +674,9 @@
                 </a>
 
                 <article class="game-card">
-                    <div class="game-cover cover-chess"><span class="cover-symbol">♞</span><span class="cover-small">CHESS</span><span class="cover-number">♜</span></div>
+                    <div class="game-cover cover-chess">
+                        <span class="cover-symbol">♞</span><span class="cover-small">CHESS</span><span class="cover-number">♜</span>
+                    </div>
                     <div class="game-details"><div><h4>Satranç</h4><p>Zekânı konuştur.</p></div><span class="soon">YAKINDA</span></div>
                 </article>
 
@@ -326,7 +693,9 @@
                 </a>
 
                 <article class="game-card">
-                    <div class="game-cover cover-mystery"><span class="cover-symbol">?</span><span class="cover-small">MYSTERY</span><span class="cover-number">!</span></div>
+                    <div class="game-cover cover-mystery">
+                        <span class="cover-symbol">?</span><span class="cover-small">MYSTERY</span><span class="cover-number">!</span>
+                    </div>
                     <div class="game-details"><div><h4>Kim Katil?</h4><p>Gizemi birlikte çöz.</p></div><span class="soon">YAKINDA</span></div>
                 </article>
 
@@ -334,25 +703,34 @@
         </div>
     </section>
 
-    <section class="leaderboard section-wrap" id="leaderboard">
+    <section class="today-visitors section-wrap" id="today-visitors">
         <div class="section-heading">
-            <div><span class="eyebrow">THE TOP PLAYERS</span><h2>Zirveye kim çıkacak<span class="purple-dot">?</span></h2><p>En başarılı oyuncular burada yer alacak.</p></div>
-            <span class="heading-decoration">03 / 03</span>
-        </div>
-
-        <div class="leaderboard-box">
-            <div class="leaderboard-head"><span>OYUNCU</span><span>BAŞARI</span><span>PUAN</span></div>
-            <div class="leaderboard-empty">
-                <div class="trophy-icon">🏆</div>
-                <h3>Taht henüz boş.</h3>
-                <p>İlk başarılarını kazan ve Armoo'nun zirvesine yerleş.</p>
+            <div>
+                <span class="eyebrow">THE DAILY CROWD</span>
+                <h2>Bugün ARMOO'da<span class="purple-dot">.</span></h2>
+                <p>Bugün giriş yapan oyuncular. Her oyuncu bu listede bir kez görünür.</p>
             </div>
+            <span class="heading-decoration">04 / 04</span>
+        </div>
+        <div class="today-visitors-box">
+            <div class="today-visitors-top">
+                <div><strong>BUGÜN GİRİŞ YAPANLAR</strong><span id="visitorDate"></span></div>
+                <span class="visitor-live-dot">● GÜNLÜK</span>
+            </div>
+            <div id="todayVisitorsList" class="today-visitors-list" aria-live="polite">
+                <p class="visitor-empty">Bugünkü ziyaretçiler yükleniyor...</p>
+            </div>
+            <p id="todayVisitorsStatus" class="public-list-status" aria-live="polite"></p>
         </div>
     </section>
 
     <section class="about section-wrap" id="about">
         <div class="about-box">
-            <div><span class="eyebrow">WELCOME TO ARMOO</span><h2>Birlikte oyna.<br><em>Birlikte yüksel.</em></h2><p>Armoo, oyuncuların bir araya geldiği, rekabet ettiği ve birlikte eğlendiği bir topluluk platformudur.</p></div>
+            <div>
+                <span class="eyebrow">WELCOME TO ARMOO</span>
+                <h2>Birlikte oyna.<br><em>Birlikte yüksel.</em></h2>
+                <p>Armoo, oyuncuların bir araya geldiği, rekabet ettiği ve birlikte eğlendiği bir topluluk platformudur.</p>
+            </div>
             <div class="about-mark">A<span>.</span></div>
         </div>
     </section>
@@ -424,6 +802,7 @@
     </div>
 </div>
 
+<script type="module" src="notifications.js"></script>
 <script type="module" src="script.js"></script>
 </body>
 </html>
